@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:22:40Z",
+  "generated_at": "2026-12-01T18:59:06Z",
   "features": [
     {
       "id": "compas2",
@@ -129,15 +129,15 @@
       "role": "core",
       "status": "active",
       "description": "Main library of the COMPAS framework and CAD integrations for Rhino/GH and Blender.",
-      "stars": 392,
+      "stars": 393,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-11-24",
+        "last_commit_date": "2026-12-01",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 99,
         "open_prs": 20,
-        "oldest_open_issue_age_days": 3057
+        "oldest_open_issue_age_days": 3059
       },
       "release": {
         "github_tag": "2.16.0",
@@ -265,7 +265,7 @@
       "stars": 2,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-11-24",
+        "last_commit_date": "2026-12-01",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 0,
@@ -410,7 +410,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 12,
-        "oldest_open_issue_age_days": 158
+        "oldest_open_issue_age_days": 160
       },
       "release": {
         "github_tag": "0.5.1",
@@ -544,7 +544,7 @@
       "language": "nesC",
       "health": {
         "last_commit_date": "2026-08-03",
-        "staleness": "aging",
+        "staleness": "stale",
         "ci": "failing",
         "open_issues": 0,
         "open_prs": 0,
@@ -819,7 +819,7 @@
         "ci": "failing",
         "open_issues": 74,
         "open_prs": 9,
-        "oldest_open_issue_age_days": 3287
+        "oldest_open_issue_age_days": 3289
       },
       "release": {
         "github_tag": "2.1.0",
@@ -1091,7 +1091,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1018
+        "oldest_open_issue_age_days": 1019
       },
       "release": {
         "github_tag": "1.1.0",
@@ -1226,7 +1226,7 @@
         "ci": "none",
         "open_issues": 13,
         "open_prs": 8,
-        "oldest_open_issue_age_days": 2156
+        "oldest_open_issue_age_days": 2157
       },
       "release": {
         "github_tag": "2.0.0",
@@ -1359,7 +1359,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 571
+        "oldest_open_issue_age_days": 573
       },
       "release": {
         "github_tag": "0.8.0",
@@ -1495,7 +1495,7 @@
         "ci": "none",
         "open_issues": 3,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 456
+        "oldest_open_issue_age_days": 458
       },
       "release": {
         "github_tag": "0.1.5",
@@ -1756,15 +1756,15 @@
       "role": null,
       "status": "active",
       "description": null,
-      "stars": 50,
+      "stars": 53,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-11-30",
+        "last_commit_date": "2026-12-01",
         "staleness": "fresh",
         "ci": "passing",
-        "open_issues": 73,
-        "open_prs": 14,
-        "oldest_open_issue_age_days": 1049
+        "open_issues": 72,
+        "open_prs": 12,
+        "oldest_open_issue_age_days": 1050
       },
       "release": {
         "github_tag": "3.0.2",
@@ -2153,12 +2153,12 @@
       "stars": 4,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-11-26",
+        "last_commit_date": "2026-12-01",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 185
+        "oldest_open_issue_age_days": 186
       },
       "release": {
         "github_tag": "0.3.1",
@@ -2293,7 +2293,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 25
+        "oldest_open_issue_age_days": 27
       },
       "release": {
         "github_tag": "0.4.2",
@@ -2428,7 +2428,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 129
+        "oldest_open_issue_age_days": 130
       },
       "release": {
         "github_tag": "0.10.0",
@@ -2699,7 +2699,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 980
+        "oldest_open_issue_age_days": 982
       },
       "release": {
         "github_tag": "2.1.0",
@@ -2835,7 +2835,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 504
+        "oldest_open_issue_age_days": 505
       },
       "release": {
         "github_tag": "0.7.6",
@@ -3105,7 +3105,7 @@
         "ci": "none",
         "open_issues": 15,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 2289
+        "oldest_open_issue_age_days": 2290
       },
       "release": {
         "github_tag": null,
@@ -3233,12 +3233,12 @@
       "stars": 27,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-11-07",
+        "last_commit_date": "2026-12-01",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1818
+        "oldest_open_issue_age_days": 1820
       },
       "release": {
         "github_tag": "1.5.0",
@@ -3906,7 +3906,7 @@
         "ci": "none",
         "open_issues": 3,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 1736
+        "oldest_open_issue_age_days": 1737
       },
       "release": {
         "github_tag": null,
@@ -4024,7 +4024,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1294
+        "oldest_open_issue_age_days": 1295
       },
       "release": {
         "github_tag": "0.15.3",
@@ -4147,7 +4147,7 @@
         "ci": "none",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1458
+        "oldest_open_issue_age_days": 1460
       },
       "release": {
         "github_tag": "0.2.1",
@@ -4270,7 +4270,7 @@
         "ci": "passing",
         "open_issues": 16,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 620
+        "oldest_open_issue_age_days": 621
       },
       "release": {
         "github_tag": "0.4.2",
@@ -4400,7 +4400,7 @@
         "ci": "passing",
         "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 668
+        "oldest_open_issue_age_days": 670
       },
       "release": {
         "github_tag": "0.11.0",
@@ -4536,7 +4536,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1889
+        "oldest_open_issue_age_days": 1890
       },
       "release": {
         "github_tag": "0.6.0",
@@ -4672,7 +4672,7 @@
         "ci": "none",
         "open_issues": 5,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 1929
+        "oldest_open_issue_age_days": 1931
       },
       "release": {
         "github_tag": "1.3.3",
@@ -4807,7 +4807,7 @@
         "ci": "none",
         "open_issues": 4,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2692
+        "oldest_open_issue_age_days": 2693
       },
       "release": {
         "github_tag": "0.7.1",
@@ -5077,7 +5077,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2243
+        "oldest_open_issue_age_days": 2244
       },
       "release": {
         "github_tag": "0.10.1",
@@ -5212,7 +5212,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 769
+        "oldest_open_issue_age_days": 770
       },
       "release": {
         "github_tag": "0.8.0",
@@ -5349,7 +5349,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 213
+        "oldest_open_issue_age_days": 214
       },
       "release": {
         "github_tag": "0.6.0",
@@ -5622,7 +5622,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 5,
-        "oldest_open_issue_age_days": 1014
+        "oldest_open_issue_age_days": 1015
       },
       "release": {
         "github_tag": "0.5.4",
@@ -6029,7 +6029,7 @@
         "ci": "passing",
         "open_issues": 6,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 1006
+        "oldest_open_issue_age_days": 1008
       },
       "release": {
         "github_tag": "0.9.3",
@@ -6163,7 +6163,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2852
+        "oldest_open_issue_age_days": 2854
       },
       "release": {
         "github_tag": "0.1.2rc0",
@@ -6292,12 +6292,12 @@
       "stars": 18,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-11-30",
+        "last_commit_date": "2026-12-01",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 4,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2546
+        "oldest_open_issue_age_days": 2548
       },
       "release": {
         "github_tag": "0.9.0",
@@ -6429,12 +6429,12 @@
       "stars": 10,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-08-27",
-        "staleness": "aging",
+        "last_commit_date": "2026-12-01",
+        "staleness": "fresh",
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1287
+        "oldest_open_issue_age_days": 1289
       },
       "release": {
         "github_tag": "0.4.0",
@@ -6704,7 +6704,7 @@
         "ci": "none",
         "open_issues": 46,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 3286
+        "oldest_open_issue_age_days": 3288
       },
       "release": {
         "github_tag": "0.3.3",
@@ -6836,9 +6836,9 @@
         "last_commit_date": "2025-11-20",
         "staleness": "dormant",
         "ci": "none",
-        "open_issues": 13,
+        "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2366
+        "oldest_open_issue_age_days": 2368
       },
       "release": {
         "github_tag": "0.2.1",
@@ -7373,7 +7373,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 107
+        "oldest_open_issue_age_days": 109
       },
       "release": {
         "github_tag": "2.0.0",
@@ -7505,7 +7505,7 @@
         "ci": "none",
         "open_issues": 29,
         "open_prs": 4,
-        "oldest_open_issue_age_days": 2142
+        "oldest_open_issue_age_days": 2143
       },
       "release": {
         "github_tag": "0.11.0",
@@ -7636,7 +7636,7 @@
         "ci": "passing",
         "open_issues": 44,
         "open_prs": 10,
-        "oldest_open_issue_age_days": 1057
+        "oldest_open_issue_age_days": 1058
       },
       "release": {
         "github_tag": "2.0.2",
@@ -7771,7 +7771,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 889
+        "oldest_open_issue_age_days": 891
       },
       "release": {
         "github_tag": "1.0.0",
@@ -7910,7 +7910,7 @@
         "ci": "none",
         "open_issues": 12,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 957
+        "oldest_open_issue_age_days": 958
       },
       "release": {
         "github_tag": "0.10.6",
@@ -8404,7 +8404,7 @@
         "ci": "passing",
         "open_issues": 9,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 542
+        "oldest_open_issue_age_days": 544
       },
       "release": {
         "github_tag": "1.2.0",
@@ -9063,7 +9063,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 11
+        "oldest_open_issue_age_days": 12
       },
       "release": {
         "github_tag": "0.9.0",
@@ -9540,7 +9540,7 @@
         "ci": "none",
         "open_issues": 6,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2014
+        "oldest_open_issue_age_days": 2015
       },
       "release": {
         "github_tag": null,
@@ -9646,7 +9646,7 @@
       "stars": 0,
       "language": "TypeScript",
       "health": {
-        "last_commit_date": "2026-11-29",
+        "last_commit_date": "2026-12-01",
         "staleness": "fresh",
         "ci": "none",
         "open_issues": 0,
