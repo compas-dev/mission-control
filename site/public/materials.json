@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:13:31Z",
+  "generated_at": "2026-12-06T11:09:08Z",
   "materials": [
     {
       "name": "sandskript_compas_rrc",
@@ -11,7 +11,7 @@
       "description": "This repository contains the COMPAS RRC workflow developed for the Sandskript project, part of Sybil at Ars Electronica 2026. It sends toolpaths stored as JSON files to an ABB GoFa robot through a Docker-based ROS communication setup.",
       "language": "Python",
       "stars": 0,
-      "last_activity_date": "2026-11-24",
+      "last_activity_date": "2026-12-04",
       "homepage": null,
       "topics": [],
       "ecosystem_deps": [
