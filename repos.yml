@@ -11,6 +11,17 @@ repos:
     category: core
     role: core          # the package everyone else pins; drives the matrix
     pypi: compas
+  # CAD integrations: inside `compas` up to 2.x, separate packages from COMPAS 3.
+  # Not on PyPI until the 3.0 release; until then the collector finds no release.
+  - name: compas_rhino
+    category: core
+    pypi: compas_rhino
+  - name: compas_ghpython
+    category: core
+    pypi: compas_ghpython
+  - name: compas_blender
+    category: core
+    pypi: compas_blender
 
   # ---- fabrication / robots --------------------------------------------
   - name: compas_fab
