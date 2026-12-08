@@ -148,6 +148,14 @@ class GitHub:
     def latest_release(self, owner: str, name: str) -> Optional[dict]:
         return self.get(f"/repos/{owner}/{name}/releases/latest")
 
+    def commits_since(self, owner: str, name: str, tag: str, branch: str) -> Optional[int]:
+        """How many commits the default branch is ahead of a release tag, or None."""
+        base = urllib.parse.quote(tag, safe="")
+        head = urllib.parse.quote(branch, safe="")
+        data = self.get(f"/repos/{owner}/{name}/compare/{base}...{head}", params={"per_page": 1})
+        value = (data or {}).get("ahead_by")
+        return value if isinstance(value, int) else None
+
     def file_text(self, owner: str, name: str, path: str, ref: Optional[str] = None) -> Optional[str]:
         """Fetch and decode a text file from a repo, or None if missing."""
         import base64

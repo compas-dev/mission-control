@@ -162,6 +162,36 @@ def caps_next_major(specifier: Optional[str]) -> Optional[bool]:
     return not specifier_set.contains(probe, prereleases=True)
 
 
+def admits_major(specifier: Optional[str], major: int) -> Optional[bool]:
+    """Can the specifier resolve to *some* release of the given major?
+
+    The "can users install this next to COMPAS 3?" question: '>=2.15,<4' and
+    '>=3' -> True for major 3; '>=2.15,<3' -> False. A bare dependency ('*')
+    is False: it would resolve to anything, but nobody has declared support.
+    Returns None when the specifier cannot be parsed at all.
+    """
+    if specifier is None:
+        return None
+    spec = specifier.strip()
+    if spec in ("", "*"):
+        return False
+    try:
+        specifier_set = SpecifierSet(spec)
+    except Exception:  # noqa: BLE001
+        return None
+    # Probe every plausible minor, plus any exact versions the specifier names
+    # in that major, so '==3.1.4' and '>=3.2.5' are recognised too.
+    probes = [Version(f"{major}.{minor}") for minor in range(100)]
+    for item in specifier_set:
+        try:
+            named = Version(item.version.replace(".*", ""))
+        except Exception:  # noqa: BLE001
+            continue
+        if named.major == major:
+            probes.append(named)
+    return any(specifier_set.contains(v, prereleases=True) for v in probes)
+
+
 def satisfies(specifier: str, satisfied_by: str) -> Optional[bool]:
     """Does the specifier's lower bound fall within the `satisfied_by` range?
 

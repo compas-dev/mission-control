@@ -56,7 +56,7 @@ const MATERIAL_KINDS = [
   { id: "project", label: "Project" },
   { id: "reference", label: "Reference" },
 ];
-const VALID_MODES = ["fleet", "ecosystem", "roadmap", "materials"];
+const VALID_MODES = ["fleet", "matrix", "ecosystem", "roadmap", "materials"];
 
 // ---- lifecycle -------------------------------------------------------
 onMounted(async () => {
@@ -160,10 +160,42 @@ function pinInfo(r) {
   if (!raw) return { text: "no pin", cls: "" };
   const spec = raw.replace(/^compas\s*/, "").trim();
   const floor = r.packaging?.compas_major_floor;
-  if (floor >= 2) return { text: spec, cls: "pin-2x" };
-  if (floor != null && floor < 2) return { text: spec, cls: "pin-old" };
-  return { text: spec === "*" || spec === "" ? "unpinned" : spec, cls: "" };
+  const text = spec === "*" || spec === "" ? "unpinned" : spec;
+  if (floor != null && floor < 2) return { text, cls: "pin-old" };
+  // Green means "ready for the headline migration", not merely "has a pin".
+  return { text, cls: headlineStatus(r) === "adopted" ? "pin-ok" : "" };
 }
+function fmtCount(n) {
+  if (n == null) return "—";
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M";
+  if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "k";
+  return String(n);
+}
+function fmtDays(d) {
+  if (d == null) return "—";
+  if (d < 60) return d + "d";
+  if (d < 730) return Math.round(d / 30) + "mo";
+  return Math.round(d / 365) + "y";
+}
+const downloads = (r) => r.release?.downloads_last_month ?? null;
+const unreleased = (r) => r.release?.commits_since_release ?? null;
+// Unreleased work is only a concern when there is a lot of it, or it has sat
+// for a while since the last release.
+function unreleasedClass(r) {
+  const n = unreleased(r);
+  if (!n) return "";
+  const age = daysSince(relDate(r));
+  return n >= 25 || (age != null && age > 180) ? "warn" : "";
+}
+function unreleasedTip(r) {
+  const n = unreleased(r);
+  const tag = r.release?.github_release_tag || relTag(r);
+  if (n == null) return "no GitHub release to compare against";
+  return n ? `${n} commit${n === 1 ? "" : "s"} on the default branch since ${tag}` : `nothing merged since ${tag}`;
+}
+const oldestIssue = (r) => r.health?.oldest_open_issue_age_days ?? null;
+const oldestIssueClass = (r) => (oldestIssue(r) > 730 ? "warn" : "");
+const roleText = (r) => (r.role && r.role.toLowerCase() !== catLabel(r.category).toLowerCase() ? r.role : null);
 const runtime = (r) => r.runtime || "python";
 const isPython = (r) => runtime(r) === "python";
 const isNode = (r) => runtime(r) === "node";
@@ -195,6 +227,9 @@ function featClass(st) {
   if (st === "not-adopted") return "not";
   return "";
 }
+const headline = computed(() => features.value.find((f) => f.headline) || features.value.find((f) => f.id === "compas2") || null);
+const headlineShort = computed(() => headline.value?.short || headline.value?.label || "");
+const headlineStatus = (r) => (headline.value ? featStatus(r, headline.value.id) : "unknown");
 const applicableFeatures = (r) => features.value.filter((f) => featStatus(r, f.id) !== "n/a");
 
 // ---- derived data ----------------------------------------------------
@@ -244,13 +279,16 @@ function materialDateParts(value) {
 
 const active = computed(() => repos.value.filter((r) => r.status !== "archived"));
 const summary = computed(() => {
-  const app = active.value.filter((r) => ["adopted", "not-adopted"].includes(r.features?.compas2?.status));
-  const on2x = app.filter((r) => r.features?.compas2?.status === "adopted").length;
+  const app = active.value.filter((r) => ["adopted", "not-adopted"].includes(headlineStatus(r)));
+  const onHead = app.filter((r) => headlineStatus(r) === "adopted").length;
+  const dl = active.value.map(downloads).filter((n) => n != null);
   return {
     tracked: repos.value.length,
     archived: repos.value.length - active.value.length,
-    applicable: app.length, on2x,
-    pct2x: app.length ? Math.round((on2x / app.length) * 100) : null,
+    applicable: app.length, onHead,
+    pctHead: app.length ? Math.round((onHead / app.length) * 100) : null,
+    downloads: dl.length ? dl.reduce((a, b) => a + b, 0) : null,
+    unreleased: active.value.filter((r) => unreleasedClass(r) === "warn").length,
     failing: active.value.filter((r) => r.health?.ci === "failing").length,
     dormant: active.value.filter((r) => r.health?.staleness === "dormant").length,
     fresh: active.value.filter((r) => r.health?.staleness === "fresh").length,
@@ -265,6 +303,7 @@ const filtered = computed(() => {
     if (cats.size && !cats.has(r.category)) return false;
     if (quick.value === "failing" && r.health?.ci !== "failing") return false;
     if (quick.value === "dormant" && r.health?.staleness !== "dormant") return false;
+    if (quick.value === "unreleased" && unreleasedClass(r) !== "warn") return false;
     if (q && !`${r.name} ${r.category} ${r.description ?? ""}`.toLowerCase().includes(q)) return false;
     return true;
   });
@@ -273,6 +312,7 @@ const filtered = computed(() => {
 function comparator(a, b) {
   if ((a.status === "archived") !== (b.status === "archived")) return a.status === "archived" ? 1 : -1;
   if (sortKey.value === "name") return a.name.localeCompare(b.name);
+  if (sortKey.value === "downloads") return (downloads(b) ?? -1) - (downloads(a) ?? -1) || a.name.localeCompare(b.name);
   if (sortKey.value === "activity") {
     const oa = STALE_ORDER[a.health?.staleness] ?? 9, ob = STALE_ORDER[b.health?.staleness] ?? 9;
     if (oa !== ob) return oa - ob;
@@ -289,14 +329,33 @@ const lanes = computed(() => {
     .map((b) => {
       const rs = filtered.value.filter(b.test).slice().sort(comparator);
       if (!rs.length) return null;
-      const app = rs.filter((r) => ["adopted", "not-adopted"].includes(r.features?.compas2?.status)).length;
-      const on2x = rs.filter((r) => r.features?.compas2?.status === "adopted").length;
+      const app = rs.filter((r) => ["adopted", "not-adopted"].includes(headlineStatus(r))).length;
+      const onHead = rs.filter((r) => headlineStatus(r) === "adopted").length;
       const fail = rs.filter((r) => r.health?.ci === "failing").length;
-      return { ...b, repos: rs, app, on2x, fail, open: !collapsed.value.has(b.key) };
+      return { ...b, repos: rs, app, onHead, fail, open: !collapsed.value.has(b.key) };
     })
     .filter(Boolean);
 });
 const matchCount = computed(() => filtered.value.length);
+
+// ---- adoption matrix: same rows as the fleet lanes, one column per feature --
+const MATRIX_GLYPH = { adopted: "✓", "not-adopted": "✕", unknown: "?", "n/a": "" };
+const matrixCols = computed(() => features.value.map((f) => {
+  const cells = filtered.value.map((r) => featStatus(r, f.id));
+  const adopted = cells.filter((st) => st === "adopted").length;
+  const applicable = cells.filter((st) => st === "adopted" || st === "not-adopted").length;
+  return { ...f, adopted, applicable, pct: applicable ? Math.round((adopted / applicable) * 100) : null };
+}));
+const matrixTotals = computed(() => ({
+  downloads: filtered.value.map(downloads).filter((n) => n != null).reduce((a, b) => a + b, 0),
+  unreleased: filtered.value.filter((r) => unreleasedClass(r) === "warn").length,
+  oldIssues: filtered.value.filter((r) => oldestIssue(r) > 730).length,
+}));
+function matrixTip(r, f) {
+  const c = r.features?.[f.id] || {};
+  const st = c.status || "unknown";
+  return `${r.name} · ${f.label} — ${st}${c.detail ? ` · ${c.detail}` : ""}`;
+}
 
 // ---- release roadmap -------------------------------------------------
 const roadmapStart = computed(() => new Date(`${roadmap.value?.range?.start || "2023-01-01"}T00:00:00Z`));
@@ -512,7 +571,7 @@ async function copyBadge(r, b) {
             <h2 class="detail-name">{{ selectedRepo.name }}<span v-if="selectedRepo.status === 'archived'" class="detail-arch">archived</span></h2>
             <div class="detail-meta">
               <span class="detail-cat"><span class="lane-dot" :style="{ background: `var(--cat-${selectedRepo.category})` }"></span>{{ catLabel(selectedRepo.category) }}</span>
-              <span v-if="selectedRepo.role" class="muted">· {{ selectedRepo.role }}</span>
+              <span v-if="roleText(selectedRepo)" class="muted">· {{ roleText(selectedRepo) }}</span>
               <span class="mono muted">· {{ selectedRepo.language || runtime(selectedRepo) }}</span>
               <span class="mono muted">· ★ {{ selectedRepo.stars ?? 0 }}</span>
             </div>
@@ -526,6 +585,12 @@ async function copyBadge(r, b) {
               <div class="dsig-val"><span v-if="selectedRepo.health?.ci === 'passing'" class="ci-pass">● pass</span><span v-else-if="selectedRepo.health?.ci === 'failing'" class="ci-fail">▲ fail</span><span v-else class="ci-none">—</span></div></div>
             <div class="dsig"><div class="dsig-label">Backlog</div>
               <div class="dsig-val mono">{{ selectedRepo.health?.open_issues ?? "—" }} issues · {{ selectedRepo.health?.open_prs ?? "—" }} PRs</div></div>
+            <div class="dsig"><div class="dsig-label">Oldest open issue</div>
+              <div class="dsig-val mono"><span :class="['signal', oldestIssueClass(selectedRepo)]">{{ oldestIssue(selectedRepo) == null ? "—" : fmtDays(oldestIssue(selectedRepo)) + " old" }}</span></div></div>
+            <div class="dsig"><div class="dsig-label">Unreleased commits</div>
+              <div class="dsig-val mono"><span :class="['signal', unreleasedClass(selectedRepo)]" :title="unreleasedTip(selectedRepo)">{{ unreleased(selectedRepo) ?? "—" }}</span><span v-if="unreleased(selectedRepo) != null" class="muted">since {{ selectedRepo.release?.github_release_tag }}</span></div></div>
+            <div class="dsig"><div class="dsig-label">Downloads / month</div>
+              <div class="dsig-val mono">{{ fmtCount(downloads(selectedRepo)) }}</div></div>
             <div v-if="isPython(selectedRepo)" class="dsig"><div class="dsig-label">COMPAS pin</div>
               <div class="dsig-val"><span class="pin" :class="pinInfo(selectedRepo).cls">{{ pinInfo(selectedRepo).text }}</span></div></div>
             <div v-else class="dsig"><div class="dsig-label">Runtime</div>
@@ -596,15 +661,15 @@ async function copyBadge(r, b) {
       <div class="kpi">
         <div><span class="kpi-value">{{ summary.tracked }}</span></div>
         <div class="kpi-label">Repositories</div>
-        <div class="kpi-sub">{{ summary.archived }} archived</div>
+        <div class="kpi-sub">{{ summary.archived }} archived<template v-if="summary.downloads != null"> · {{ fmtCount(summary.downloads) }} dl/mo</template></div>
       </div>
       <div class="kpi">
         <div>
-          <span class="kpi-value" :class="summary.pct2x === 100 ? 'good' : 'accent'">{{ summary.pct2x === null ? "—" : summary.pct2x }}</span>
-          <span class="kpi-unit" v-if="summary.pct2x !== null">%</span>
+          <span class="kpi-value" :class="summary.pctHead === 100 ? 'good' : 'accent'">{{ summary.pctHead === null ? "—" : summary.pctHead }}</span>
+          <span class="kpi-unit" v-if="summary.pctHead !== null">%</span>
         </div>
-        <div class="kpi-label">On COMPAS 2.x</div>
-        <div class="kpi-sub">{{ summary.on2x }}/{{ summary.applicable }}</div>
+        <div class="kpi-label">{{ headline?.label || "Migration" }}</div>
+        <div class="kpi-sub">{{ summary.onHead }}/{{ summary.applicable }} packages</div>
       </div>
       <button class="kpi clickable" :class="{ active: quick === 'failing' }" @click="setQuick('failing')">
         <div><span class="kpi-value" :class="summary.failing ? 'critical' : 'good'">{{ summary.failing }}</span></div>
@@ -616,12 +681,17 @@ async function copyBadge(r, b) {
         <div class="kpi-label">Dormant <span class="kpi-cta">{{ quick === "dormant" ? "· clear" : "· filter" }}</span></div>
         <div class="kpi-sub">&gt;1y idle</div>
       </button>
+      <button class="kpi clickable" :class="{ active: quick === 'unreleased' }" @click="setQuick('unreleased')">
+        <div><span class="kpi-value" :class="summary.unreleased ? 'warning' : 'good'">{{ summary.unreleased }}</span></div>
+        <div class="kpi-label">Release overdue <span class="kpi-cta">{{ quick === "unreleased" ? "· clear" : "· filter" }}</span></div>
+        <div class="kpi-sub">≥25 commits or &gt;6mo unreleased</div>
+      </button>
       <div class="ribbon-mig">
         <div class="mig-head">
-          <span class="mig-head-label">2.x adoption</span>
-          <span class="mono" style="font-size: 11px; color: var(--muted)">{{ summary.on2x }}/{{ summary.applicable }}</span>
+          <span class="mig-head-label">{{ headlineShort }} migration</span>
+          <span class="mono mig-count">{{ summary.onHead }}/{{ summary.applicable }}</span>
         </div>
-        <div class="mig-bar"><div class="mig-bar-fill" :style="{ width: (summary.pct2x || 0) + '%' }"></div></div>
+        <div class="mig-bar"><div class="mig-bar-fill" :style="{ width: (summary.pctHead || 0) + '%' }"></div></div>
         <div class="mig-legend">
           <span><span style="color: var(--good)">●</span> {{ summary.fresh }} fresh</span>
           <span><span style="color: var(--serious)">●</span> {{ summary.dormant }} dormant</span>
@@ -634,21 +704,22 @@ async function copyBadge(r, b) {
     <div class="toolbar">
       <div class="segmented">
         <button class="seg-btn" :class="{ active: mode === 'fleet' }" @click="setMode('fleet')">Fleet</button>
+        <button class="seg-btn" :class="{ active: mode === 'matrix' }" @click="setMode('matrix')">Matrix</button>
         <button class="seg-btn" :class="{ active: mode === 'ecosystem' }" @click="setMode('ecosystem')">Ecosystem</button>
         <button class="seg-btn" :class="{ active: mode === 'roadmap' }" @click="setMode('roadmap')">Roadmap</button>
         <button class="seg-btn" :class="{ active: mode === 'materials' }" @click="setMode('materials')">Materials</button>
       </div>
-      <input v-if="mode === 'fleet' || mode === 'ecosystem'" class="search-input" type="search" v-model="search" placeholder="Filter repositories…" />
+      <input v-if="mode === 'fleet' || mode === 'matrix' || mode === 'ecosystem'" class="search-input" type="search" v-model="search" placeholder="Filter repositories…" />
       <input v-else-if="mode === 'materials'" class="search-input" type="search" v-model="materialSearch" placeholder="Find materials…" aria-label="Find materials" />
-      <div v-if="mode === 'fleet' || mode === 'ecosystem'" class="chips">
+      <div v-if="mode === 'fleet' || mode === 'matrix' || mode === 'ecosystem'" class="chips">
         <button v-for="c in categories" :key="c" class="chip" :class="{ active: activeCats.has(c) }" @click="toggleCat(c)">{{ catLabel(c) }}</button>
       </div>
       <div v-else-if="mode === 'materials'" class="chips material-category-chips" aria-label="Material category filter">
         <button class="chip" :class="{ active: materialCategory === 'all' }" @click="materialCategory = 'all'">All fields</button>
         <button v-for="c in materialCategories" :key="c" class="chip" :class="{ active: materialCategory === c }" @click="materialCategory = c">{{ catLabel(c) }}</button>
       </div>
-      <div v-if="mode === 'fleet' || mode === 'ecosystem'" class="toolbar-right">
-        <template v-if="mode === 'fleet'">
+      <div v-if="mode === 'fleet' || mode === 'matrix' || mode === 'ecosystem'" class="toolbar-right">
+        <template v-if="mode === 'fleet' || mode === 'matrix'">
           <div class="control">
             <span class="control-label">Group</span>
             <div class="segmented seg-sm">
@@ -660,6 +731,7 @@ async function copyBadge(r, b) {
             <span class="control-label">Sort</span>
             <div class="segmented seg-sm">
               <button class="seg-btn" :class="{ active: sortKey === 'stars' }" @click="setSort('stars')">Stars</button>
+              <button class="seg-btn" :class="{ active: sortKey === 'downloads' }" @click="setSort('downloads')">Downloads</button>
               <button class="seg-btn" :class="{ active: sortKey === 'activity' }" @click="setSort('activity')">Activity</button>
               <button class="seg-btn" :class="{ active: sortKey === 'name' }" @click="setSort('name')">A–Z</button>
             </div>
@@ -695,15 +767,76 @@ async function copyBadge(r, b) {
 
     <div class="hint-row">
       <span v-if="mode === 'fleet'">each tile = one package · all four signals at a glance</span>
+      <span v-else-if="mode === 'matrix'">adoption matrix · every package against every feature check. Hover a cell for the detail.</span>
       <span v-else-if="mode === 'ecosystem'">dependency stack — core at the base, applications on top. Hover a package to trace its links.</span>
       <span v-else-if="mode === 'roadmap'">major-version lifecycle · release history, support status, and maintenance windows</span>
       <span v-else>workshops and one-off projects · kept outside fleet health and adoption metrics</span>
-      <span v-if="mode === 'fleet' || mode === 'ecosystem'" class="matchcount">{{ matchCount }} / {{ summary.tracked }} shown</span>
+      <span v-if="mode === 'fleet' || mode === 'matrix' || mode === 'ecosystem'" class="matchcount">{{ matchCount }} / {{ summary.tracked }} shown</span>
       <span v-else-if="mode === 'materials'" class="matchcount">{{ filteredMaterials.length }} / {{ materials.length }} shown</span>
     </div>
 
+    <!-- ===== ADOPTION MATRIX ===== -->
+    <template v-if="mode === 'matrix'">
+      <div v-if="!lanes.length" class="empty">No repositories match the filters.</div>
+      <template v-else>
+        <div class="matrix-legend">
+          <span><i class="mcell adopted">✓</i> adopted</span>
+          <span><i class="mcell not">✕</i> not adopted</span>
+          <span><i class="mcell unknown">?</i> unknown</span>
+          <span><i class="mcell na"></i> not applicable</span>
+        </div>
+        <div class="matrix-scroll">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th class="matrix-corner">Package</th>
+                <th class="matrix-col matrix-num"><span>Downloads / mo</span></th>
+                <th class="matrix-col matrix-num"><span>Unreleased commits</span></th>
+                <th class="matrix-col matrix-num matrix-sep"><span>Oldest open issue</span></th>
+                <th v-for="f in matrixCols" :key="f.id" class="matrix-col"><span>{{ f.label }}</span></th>
+              </tr>
+              <tr class="matrix-totals">
+                <th class="matrix-corner">Fleet</th>
+                <th class="mono" @mouseenter="tipShow($event, 'total monthly downloads of the packages shown')" @mouseleave="tipHide">{{ fmtCount(matrixTotals.downloads) }}</th>
+                <th class="mono" @mouseenter="tipShow($event, `${matrixTotals.unreleased} packages with a release overdue (≥25 commits, or >6 months since release)`)" @mouseleave="tipHide">{{ matrixTotals.unreleased }}</th>
+                <th class="mono matrix-sep" @mouseenter="tipShow($event, `${matrixTotals.oldIssues} packages with an issue open for more than 2 years`)" @mouseleave="tipHide">{{ matrixTotals.oldIssues }}</th>
+                <th v-for="f in matrixCols" :key="f.id" class="mono" @mouseenter="tipShow($event, `${f.label} — ${f.adopted} of ${f.applicable} applicable`)" @mouseleave="tipHide">
+                  {{ f.pct === null ? "—" : f.pct + "%" }}
+                </th>
+              </tr>
+            </thead>
+            <tbody v-for="g in lanes" :key="g.key">
+              <tr class="matrix-group" @click="toggleCollapse(g.key)">
+                <th :colspan="matrixCols.length + 4">
+                  <span class="lane-chev">{{ g.open ? "▾" : "▸" }}</span>
+                  <span class="lane-name">{{ g.label }}</span>
+                  <span class="lane-count mono">{{ g.repos.length }}</span>
+                </th>
+              </tr>
+              <template v-if="g.open">
+                <tr v-for="r in g.repos" :key="r.name" class="matrix-row" :class="{ archived: r.status === 'archived' }">
+                  <th class="matrix-name" @click="openDetail(r.name)">
+                    <span class="lane-dot" :style="{ background: `var(--cat-${r.category})` }"></span>{{ r.name }}
+                  </th>
+                  <td class="mnum mono">{{ fmtCount(downloads(r)) }}</td>
+                  <td class="mnum mono"><span :class="['signal', unreleasedClass(r)]" @mouseenter="tipShow($event, unreleasedTip(r))" @mouseleave="tipHide">{{ unreleased(r) ?? "—" }}</span></td>
+                  <td class="mnum mono matrix-sep"><span :class="['signal', oldestIssueClass(r)]">{{ fmtDays(oldestIssue(r)) }}</span></td>
+                  <td v-for="f in matrixCols" :key="f.id">
+                    <span
+                      class="mcell" :class="featStatus(r, f.id) === 'n/a' ? 'na' : (featClass(featStatus(r, f.id)) || 'unknown')"
+                      @mouseenter="tipShow($event, matrixTip(r, f))" @mouseleave="tipHide"
+                    >{{ MATRIX_GLYPH[featStatus(r, f.id)] ?? "?" }}</span>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+    </template>
+
     <!-- ===== ECOSYSTEM ===== -->
-    <template v-if="mode === 'ecosystem'">
+    <template v-else-if="mode === 'ecosystem'">
       <div class="eco-caption">
         <template v-if="hoveredInfo">
           <span class="eco-focus">{{ hoveredInfo.name }}</span>
@@ -886,7 +1019,7 @@ async function copyBadge(r, b) {
           <span class="lane-name">{{ g.label }}</span>
           <span class="lane-count mono">{{ g.repos.length }}</span>
           <span v-if="g.fail" class="lane-fail">{{ g.fail }} failing</span>
-          <span class="lane-2x mono">{{ g.on2x }}/{{ g.app }} on 2.x</span>
+          <span v-if="g.app" class="lane-2x mono">{{ g.onHead }}/{{ g.app }} on {{ headlineShort }}</span>
         </div>
 
         <div v-if="g.open" class="card-grid">
@@ -897,9 +1030,10 @@ async function copyBadge(r, b) {
               <div class="card-head">
                 <div class="card-head-left">
                   <a class="card-name" :href="r.url" target="_blank" rel="noopener" @click.stop>{{ r.name }}</a>
-                  <span class="card-cat">{{ catLabel(r.category) }}<template v-if="r.role"> · {{ r.role }}</template></span>
+                  <span class="card-cat">{{ catLabel(r.category) }}<template v-if="roleText(r)"> · {{ roleText(r) }}</template></span>
                 </div>
                 <div class="card-head-right">
+                  <span v-if="downloads(r) != null" class="card-stars" @mouseenter="tipShow($event, `${downloads(r).toLocaleString()} downloads in the last 30 days`)" @mouseleave="tipHide">↓ {{ fmtCount(downloads(r)) }}/mo</span>
                   <span class="card-stars">★ {{ r.stars ?? 0 }}</span>
                   <span class="card-permalink" aria-hidden="true">›</span>
                 </div>
@@ -920,6 +1054,10 @@ async function copyBadge(r, b) {
                   <span class="stat-label">Backlog</span>
                   <span class="stat-val" @mouseenter="tipShow($event, 'open issues · open PRs')" @mouseleave="tipHide">{{ r.health?.open_issues ?? "—" }} · {{ r.health?.open_prs ?? "—" }}</span>
                 </div>
+                <div class="stat">
+                  <span class="stat-label">Oldest issue</span>
+                  <span class="stat-val signal" :class="oldestIssueClass(r)" @mouseenter="tipShow($event, oldestIssue(r) == null ? 'no open issues' : `oldest open issue is ${oldestIssue(r)} days old`)" @mouseleave="tipHide">{{ fmtDays(oldestIssue(r)) }}</span>
+                </div>
               </div>
 
               <div class="ver-block">
@@ -927,6 +1065,7 @@ async function copyBadge(r, b) {
                   <span v-if="isPython(r)" class="pin" :class="pinInfo(r).cls" @mouseenter="tipShow($event, 'COMPAS-core pin')" @mouseleave="tipHide">{{ pinInfo(r).text }}</span>
                   <span v-else class="pin" @mouseenter="tipShow($event, `${runtimeInfo(r).label} runtime`)" @mouseleave="tipHide">{{ runtimeInfo(r).label }} {{ runtimeInfo(r).value }}</span>
                   <span v-if="relTag(r)" class="release">{{ relTag(r) }} · {{ relTime(relDate(r)) }}</span>
+                  <span v-if="unreleased(r) > 0" class="unreleased" :class="unreleasedClass(r)" @mouseenter="tipShow($event, unreleasedTip(r))" @mouseleave="tipHide">+{{ unreleased(r) }} unreleased</span>
                   <span v-if="r.release?.drift" class="drift" @mouseenter="tipShow($event, releaseDriftTip(r))" @mouseleave="tipHide">⚠ drift</span>
                 </div>
                 <div v-if="isPython(r)" class="support-row">

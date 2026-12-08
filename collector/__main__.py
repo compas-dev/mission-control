@@ -97,9 +97,15 @@ def collect_distributions(cfg: dict) -> list[dict]:
             **item,
             "version": info.get("version"),
             "date": info.get("date"),
+            "downloads_last_month": registries.monthly_downloads(item["registry"], item["name"]),
             "url": registries.package_url(item["registry"], item["name"]),
         })
     return result
+
+
+def _sum_downloads(distributions: list[dict]) -> int | None:
+    counts = [d["downloads_last_month"] for d in distributions if d.get("downloads_last_month") is not None]
+    return sum(counts) if counts else None
 
 
 def resolve_ecosystem_deps(requirements: dict, cfg: dict, tracked: dict, self_ids: set[str]) -> list[str]:
@@ -134,6 +140,9 @@ def build_history_snapshot(data: dict) -> dict:
                 "ci": repo["health"]["ci"],
                 "open_issues": repo["health"]["open_issues"],
                 "open_prs": repo["health"]["open_prs"],
+                # Additive in schema 2: absent from snapshots taken before 2026-12.
+                "commits_since_release": (repo.get("release") or {}).get("commits_since_release"),
+                "downloads_last_month": (repo.get("release") or {}).get("downloads_last_month"),
                 "compas_major_floor": repo["packaging"]["compas_major_floor"],
                 "features_adopted": sum(1 for cell in repo["features"].values() if cell["status"] == "adopted"),
                 "features": {feature_id: cell["status"] for feature_id, cell in repo["features"].items()},
@@ -229,6 +238,11 @@ def collect_repo(gh: GitHub, cfg: dict, defaults: dict, features: list[dict], tr
         # Kept for consumers of the original data contract.
         "pypi_version": pypi_distribution.get("version"),
         "pypi_date": pypi_distribution.get("date"),
+        # Work merged since the last GitHub release, i.e. not yet in users' hands.
+        "commits_since_release": (
+            gh.commits_since(owner, name, gh_release_tag, branch) if gh_release_tag and not archived else None
+        ),
+        "downloads_last_month": _sum_downloads(distributions),
         "drift": bool(gh_tag and comparable_versions and any(not parse.same_version(gh_tag, version) for version in comparable_versions)),
         "distributions": distributions,
     }
@@ -460,7 +474,14 @@ def main() -> int:
 
     data = {
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "features": [{"id": f["id"], "label": f["label"], "kind": f.get("kind"), "applies_to": f.get("applies_to")} for f in features],
+        "features": [
+            {
+                "id": f["id"], "label": f["label"], "kind": f.get("kind"), "applies_to": f.get("applies_to"),
+                # The one migration the KPI ribbon and lane headers track.
+                **({"headline": True, "short": f.get("short") or f["label"]} if f.get("headline") else {}),
+            }
+            for f in features
+        ],
         "categories": sorted({r["category"] for r in repos}, key=lambda c: category_order.get(c, 99)),
         "repos": repos,
         "warnings": gh.warnings,

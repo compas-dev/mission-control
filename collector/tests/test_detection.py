@@ -175,6 +175,40 @@ class UpperBoundPinTests(unittest.TestCase):
         self.assertEqual(self._cell("latest")["status"], "unknown")
 
 
+class AdmitsMajorPinTests(unittest.TestCase):
+    FEATURE = {
+        "id": "compas3",
+        "kind": "pin-admits",
+        "applies_to": ["python"],
+        "detect": {"package": "compas", "major": 3},
+    }
+
+    def _cell(self, specifier):
+        return features.detect(self.FEATURE, {}, {"requirements": {"compas": specifier}}, None, "compas-dev", "compas_fab")
+
+    def test_specifiers_that_can_install_the_major_are_adopted(self):
+        for specifier in (">=2.15,<4", ">=3", ">=3.2.5", "==3.1.4", "~=3.0", "<4", ">=2"):
+            with self.subTest(specifier=specifier):
+                self.assertTrue(parse.admits_major(specifier, 3))
+                self.assertEqual(self._cell(specifier)["status"], "adopted")
+
+    def test_specifiers_that_exclude_the_major_are_not_adopted(self):
+        for specifier in (">=2.15,<3", "<3.0", "~=2.4", "==2.9.1", ">=4"):
+            with self.subTest(specifier=specifier):
+                self.assertFalse(parse.admits_major(specifier, 3))
+                cell = self._cell(specifier)
+                self.assertEqual(cell["status"], "not-adopted")
+                self.assertIn("excludes compas 3.x", cell["detail"])
+
+    def test_bare_dependency_has_not_declared_support(self):
+        self.assertFalse(parse.admits_major("*", 3))
+        self.assertEqual(self._cell("*")["status"], "not-adopted")
+
+    def test_unparseable_specifier_is_unknown(self):
+        self.assertIsNone(parse.admits_major("latest", 3))
+        self.assertEqual(self._cell("latest")["status"], "unknown")
+
+
 class PartialCollectionTests(unittest.TestCase):
     def test_fresh_repo_replaces_only_matching_existing_entry(self):
         existing = [{"name": "compas", "stars": 1}, {"name": "compas_pb_ts", "stars": 2}]
@@ -213,6 +247,49 @@ class HistorySnapshotTests(unittest.TestCase):
         self.assertEqual(snapshot["features"], data["features"])
         self.assertEqual(snapshot["repos"]["example"]["features_adopted"], 1)
         self.assertEqual(snapshot["repos"]["example"]["features"], {"compas2": "adopted", "scene": "n/a"})
+
+
+class ReleaseSignalTests(unittest.TestCase):
+    def test_commits_since_reads_ahead_by_from_the_compare_api(self):
+        gh = GitHub()
+        calls = []
+
+        def fake_get(path, params=None):
+            calls.append(path)
+            return {"ahead_by": 12, "behind_by": 0}
+
+        gh.get = fake_get
+
+        self.assertEqual(gh.commits_since("compas-dev", "compas", "v2.16.0", "main"), 12)
+        self.assertEqual(calls, ["/repos/compas-dev/compas/compare/v2.16.0...main"])
+
+    def test_commits_since_is_none_when_the_tag_cannot_be_compared(self):
+        gh = GitHub()
+        gh.get = lambda path, params=None: None
+
+        self.assertIsNone(gh.commits_since("compas-dev", "compas", "v0", "main"))
+
+    def test_monthly_downloads_per_registry(self):
+        responses = {
+            "https://pypistats.org/api/packages/compas_fab/recent": {"data": {"last_month": 1234}},
+            "https://api.npmjs.org/downloads/point/last-month/@compas/pb": {"downloads": 56},
+        }
+        original = registries._json
+        registries._json = lambda url: responses.get(url)
+        try:
+            self.assertEqual(registries.monthly_downloads("pypi", "COMPAS_fab"), 1234)
+            self.assertEqual(registries.monthly_downloads("npm", "@compas/pb"), 56)
+            self.assertIsNone(registries.monthly_downloads("pypi", "missing"))
+            self.assertIsNone(registries.monthly_downloads("jsr", "@compas/pb"))
+        finally:
+            registries._json = original
+
+    def test_downloads_are_summed_across_registries_and_none_without_stats(self):
+        from collector.__main__ import _sum_downloads
+
+        self.assertEqual(_sum_downloads([{"downloads_last_month": 10}, {"downloads_last_month": 5}, {}]), 15)
+        self.assertIsNone(_sum_downloads([{"downloads_last_month": None}]))
+        self.assertIsNone(_sum_downloads([]))
 
 
 class MaterialCollectionTests(unittest.TestCase):

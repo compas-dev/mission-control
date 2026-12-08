@@ -11,7 +11,7 @@ A single web page that lets a COMPAS maintainer answer, at a glance:
 
 - **Is each package keeping up?** — maintenance health (last release, CI status,
   issue/PR backlog, staleness).
-- **Where are we in the 2.x migration?** — which COMPAS-core version each package
+- **Where are we in the 3.x migration?** — which COMPAS-core version each package
   pins, which Python versions each supports, which host apps (Rhino/Blender/GH).
 - **Which features/APIs still need adoption across the board?** — a curated set of
   "things we want every package to adopt or stop using" (new Scene API, new Data
@@ -183,6 +183,15 @@ features:
       package: compas
       satisfied_by: ">=2,<3"       # adopted if the pin's floor is >= 2
 
+  - id: compas3
+    label: "Allows COMPAS 3.x"
+    short: "3.x"                   # used in the ribbon and lane headers
+    headline: true                 # the migration the KPI ribbon tracks
+    kind: pin-admits               # can the specifier resolve to a 3.x release?
+    detect:
+      package: compas
+      major: 3
+
   - id: capped-compas-pin
     label: "Capped COMPAS pin"
     kind: pin-upper-bound          # does that specifier cap the next major?
@@ -235,7 +244,11 @@ features:
     kind: manual                   # status comes from repos.yml overrides
 ```
 
-`kind` values the collector must implement: `pin`, `pin-upper-bound`, `python`,
+Exactly one feature should carry `headline: true`; the KPI ribbon, the lane
+headers and the green pin chip on cards track it, so moving the dashboard to the
+next major is a `features.yml` edit with no frontend change.
+
+`kind` values the collector must implement: `pin`, `pin-upper-bound`, `pin-admits`, `python`,
 `code`, `file`, `registry-match`, `conda`, and `manual`. Manual overrides live per-repo:
 
 ```yaml
@@ -261,6 +274,8 @@ whole run.**
 | `open_issues`, `open_prs` | one batched GraphQL query per 25 repos (`issues`/`pullRequests` `totalCount`, which are already separated, plus the oldest open issue). Replaces three `/search/issues` calls per repo — that endpoint is capped at 30 req/min and cost ~7 minutes of a 74-repo run; the batch costs ~1 point of a 5000/hour budget. Falls back to the REST search path per repo when GraphQL is unavailable (e.g. no token). |
 | `oldest_open_issue_age_days` | issues search sorted asc |
 | `latest_release` (tag, date) | `GET /repos/{owner}/{repo}/releases/latest` (fallback: tags) |
+| `release.commits_since_release` | `GET /repos/{owner}/{repo}/compare/{release_tag}...{default_branch}` → `ahead_by`. `null` without a GitHub release or for archived repos. Flagged on cards at ≥25 commits or when the release is >6 months old. |
+| `release.downloads_last_month` | sum over distributions of `pypistats.org/api/packages/{name}/recent` (`last_month`) and `api.npmjs.org/downloads/point/last-month/{name}`; JSR publishes no counts. Also stored per distribution. |
 | `default_branch_ci` (`passing`\|`failing`\|`none`) | `GET /repos/{owner}/{repo}/commits/{branch}/check-runs` or Actions runs on default branch |
 | `contributors_90d` | commit activity / contributors API (bus-factor proxy) |
 | `last_commit_date` | `pushed_at` or latest commit on default branch |
@@ -329,6 +344,11 @@ For each `(repo, feature)` pair, compute a cell status:
   `features.yml`. Note that `pin` only looks at the floor, so a package can be
   "On COMPAS 2.x" and still be wide open to 3.0 — that gap is what this kind
   exists to expose.
+- `kind: pin-admits` → can that specifier resolve to *some* release of
+  `detect.major`? `>=2.15,<4`, `>=3` and `==3.1.4` admit 3; `>=2.15,<3` does
+  not. A bare dependency is not adopted: it would resolve to 3.x, but nobody has
+  declared support. This is the transition metric — unlike `pin` it does not
+  require dropping the previous major.
 - `kind: python` → is the version in the resolved `python_versions`?
 - `kind: file` → does any `any_of` path exist in the repo?
 - `kind: code` → literal substring scan of the repository source. `present`
@@ -387,6 +407,8 @@ short human string ("compas >= 2.3, < 3", "CI: 3.9–3.13", "matched Artist(").
         "github_date": "2026-05-01",
         "pypi_version": "1.0.2",
         "pypi_date": "2026-05-01",
+        "commits_since_release": 14,
+        "downloads_last_month": 4821,
         "drift": false
       },
       "distributions": [

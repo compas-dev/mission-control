@@ -3,7 +3,7 @@
 A single-page dashboard that lets a COMPAS maintainer answer, at a glance:
 
 - **Is each package keeping up?** — maintenance health (last release, CI status, issue/PR backlog, staleness).
-- **Where are we in the 2.x migration?** — which COMPAS-core version each package pins, which Python versions it supports, which host apps (Rhino/Grasshopper/Blender).
+- **Where are we in the 3.x migration?** — which COMPAS-core version each package pins, which Python versions it supports, which host apps (Rhino/Grasshopper/Blender).
 - **What still needs adoption across the board?** — a curated adoption matrix (new Scene API, MkDocs migration, dropping deprecated calls, …).
 - **How does the ecosystem fit together?** — a layered dependency diagram, from `compas` at the base up to end-user applications.
 
@@ -91,7 +91,8 @@ Views are deep-linkable: `#fleet`, `#ecosystem`, `#roadmap`, `#materials`, and `
 - **Track a repo** — add an entry to [`repos.yml`](repos.yml) (deliberately curated, not auto-discovered). `owner` defaults to `compas-dev`; override per entry. `runtime` defaults to `python` and also accepts `node`. `tier` (`core` / `foundation` / `domain` / `apps` / `tooling`) defaults from `category` and drives the Ecosystem diagram.
 - **Track workshop/project material** — add it to [`materials.yml`](materials.yml) with `kind: workshop`, `course`, `tutorial`, `project`, or `reference`, plus the same broad `category` used by fleet repositories. Materials are refreshed weekly and stay out of fleet health, adoption, ecosystem totals, and daily history.
 - **Configure distributions** — existing Python projects can keep using `pypi: <name>`. Mixed-language projects use `distributions`, whose supported registries are `pypi`, `npm`, and `jsr`. Use `release_tag_prefix` when GitHub tags include a package-specific prefix.
-- **Add an adoption check** — add a column to [`features.yml`](features.yml). `applies_to: [python]` or `[node]` keeps runtime-specific checks out of unrelated projects. Detection kinds: `pin`, `pin-upper-bound` (the dependency specifier caps the next major), `python`, `file` (`any_of` / `none_of`), `readme` (snippet match in the repository README; linked-image Markdown also matches equivalent HTML), `code` (GitHub code search), `registry-match`, `conda` (published on conda-forge), `manual`.
+- **Add an adoption check** — add a column to [`features.yml`](features.yml). `applies_to: [python]` or `[node]` keeps runtime-specific checks out of unrelated projects. Detection kinds: `pin`, `pin-upper-bound` (the dependency specifier caps the next major), `pin-admits` (the specifier can resolve to a given major), `python`, `file` (`any_of` / `none_of`), `readme` (snippet match in the repository README; linked-image Markdown also matches equivalent HTML), `code` (GitHub code search), `registry-match`, `conda` (published on conda-forge), `manual`.
+- **Move the headline migration** — the KPI ribbon and fleet lanes track the feature marked `headline: true` (with an optional `short` label such as `3.x`). Move the flag to switch the dashboard to the next major.
 - **Add a non-manifest dependency** — use `ecosystem_deps` in `repos.yml`. These explicit edges are combined with dependencies discovered from Python manifests or `package.json`.
 
 For example, the TypeScript protobuf wrapper is configured as:

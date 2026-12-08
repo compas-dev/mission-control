@@ -64,6 +64,31 @@ def latest(kind: str, name: str) -> Optional[dict]:
     return None
 
 
+def _pypi_monthly_downloads(name: str) -> Optional[int]:
+    # pypistats.org asks clients to be gentle; one call per package per night is.
+    data = _json(f"https://pypistats.org/api/packages/{urllib.parse.quote(name.lower())}/recent")
+    value = ((data or {}).get("data") or {}).get("last_month")
+    return value if isinstance(value, int) else None
+
+
+def _npm_monthly_downloads(name: str) -> Optional[int]:
+    encoded = urllib.parse.quote(name, safe="@/")  # the downloads API wants scoped names unescaped
+    value = (_json(f"https://api.npmjs.org/downloads/point/last-month/{encoded}") or {}).get("downloads")
+    return value if isinstance(value, int) else None
+
+
+def monthly_downloads(kind: str, name: str) -> Optional[int]:
+    """Downloads over the last 30 days, or ``None`` when the registry has no stats.
+
+    JSR publishes no download counts, so it always yields ``None``.
+    """
+    if kind == "pypi":
+        return _pypi_monthly_downloads(name)
+    if kind == "npm":
+        return _npm_monthly_downloads(name)
+    return None
+
+
 def package_url(kind: str, name: str) -> Optional[str]:
     """Return the human-facing package page for a supported registry."""
     if kind == "pypi":

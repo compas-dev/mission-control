@@ -4,6 +4,7 @@
 # detection kinds:
 #   pin     - inspect a dependency version specifier (from requirements.txt)
 #   pin-upper-bound - does that specifier cap the next major of the dependency?
+#   pin-admits - can that specifier resolve to a release of `major`?
 #   python  - is a Python version in the resolved support list?
 #   file    - does any of the given paths exist in the repo?
 #   readme  - does the repository README contain any required snippet?
@@ -18,6 +19,19 @@ features:
     detect:
       package: compas
       satisfied_by: ">=2,<3"
+
+  # The headline migration: the KPI ribbon and fleet lanes track whichever
+  # feature carries `headline: true`. "Adopted" means the pin lets users install
+  # COMPAS 3 (e.g. ">=2.15,<4" or ">=3"), not that 2.x support was dropped.
+  - id: compas3
+    label: "Allows COMPAS 3.x"
+    short: "3.x"
+    headline: true
+    kind: pin-admits
+    applies_to: [python]
+    detect:
+      package: compas
+      major: 3
 
   # Version-agnostic on purpose: it asks whether the pin excludes the major
   # after its own floor, so it keeps working across 3.x -> 4 and beyond without

@@ -85,8 +85,8 @@
       "label": "COMPAS 2.x",
       "status": "lts",
       "start_date": "2024-01-31",
-      "latest": "2.15.1",
-      "latest_date": "2026-03-19",
+      "latest": "2.16.0",
+      "latest_date": "2026-11-17",
       "lifecycle": {
         "feature_development": {
           "start": "2024-01-31",

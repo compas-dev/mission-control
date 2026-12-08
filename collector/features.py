@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from html.parser import HTMLParser
 
-from parse import caps_next_major, same_version, satisfies
+from parse import admits_major, caps_next_major, same_version, satisfies
 
 STATUS_ADOPTED = "adopted"
 STATUS_NOT = "not-adopted"
@@ -112,7 +112,7 @@ def detect(feature: dict, repo_cfg: dict, packaging: dict, gh, owner: str, name:
             return _cell(STATUS_NA, detail="not distributed on PyPI/conda")
         return _cell(STATUS_NOT, detail="no conda-forge package")
 
-    if kind in ("pin", "pin-upper-bound"):
+    if kind in ("pin", "pin-upper-bound", "pin-admits"):
         pkg = detect_cfg.get("package", "")
         spec = (packaging.get("requirements", {})).get(pkg.lower())
         if spec is None:
@@ -127,6 +127,15 @@ def detect(feature: dict, repo_cfg: dict, packaging: dict, gh, owner: str, name:
             if ok is None:
                 return _cell(STATUS_UNKNOWN, detail=pin)
             return _cell(STATUS_ADOPTED if ok else STATUS_NOT, detail=pin)
+
+        if kind == "pin-admits":
+            major = int(detect_cfg.get("major"))
+            ok = admits_major(spec, major)
+            if ok is None:
+                return _cell(STATUS_UNKNOWN, detail=f"{pin} (unparseable)")
+            if ok:
+                return _cell(STATUS_ADOPTED, detail=pin)
+            return _cell(STATUS_NOT, detail=f"{pin} — excludes {pkg} {major}.x")
 
         # A dependency with no ceiling silently adopts the next major release of
         # `pkg` on the day it ships, so treat "capped" as the adopted state.
