@@ -1,10 +1,18 @@
 {
-  "generated_at": "2026-12-07T11:16:34Z",
+  "generated_at": "2026-12-08T12:56:21Z",
   "features": [
     {
       "id": "compas2",
       "label": "On COMPAS 2.x",
       "kind": "pin",
+      "applies_to": [
+        "python"
+      ]
+    },
+    {
+      "id": "capped-compas-pin",
+      "label": "Capped COMPAS pin",
+      "kind": "pin-upper-bound",
       "applies_to": [
         "python"
       ]
@@ -132,12 +140,12 @@
       "stars": 395,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-07",
+        "last_commit_date": "2026-12-08",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 99,
-        "open_prs": 21,
-        "oldest_open_issue_age_days": 3064
+        "open_prs": 23,
+        "oldest_open_issue_age_days": 3065
       },
       "release": {
         "github_tag": "2.16.0",
@@ -171,15 +179,20 @@
         ],
         "python_source": "requires-python",
         "hosts": {
-          "rhino": true,
-          "ghpython": true,
-          "blender": true
+          "rhino": false,
+          "ghpython": false,
+          "blender": false
         },
         "node_engine": null,
         "package_manager": null
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "is the package"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "is the package"
@@ -202,7 +215,7 @@
         "new-scene-api": {
           "status": "adopted",
           "source": "auto",
-          "detail": "matched 'from compas.scene' in 75 files"
+          "detail": "matched 'from compas.scene' in 10 files"
         },
         "no-deprecated-artist": {
           "status": "adopted",
@@ -210,9 +223,9 @@
           "detail": "clean"
         },
         "mkdocs": {
-          "status": "not-adopted",
+          "status": "adopted",
           "source": "auto",
-          "detail": "still has docs/conf.py"
+          "detail": "has mkdocs.yml; no docs/conf.py, docs/source/conf.py"
         },
         "invocations2": {
           "status": "adopted",
@@ -220,9 +233,9 @@
           "detail": "matched 'compas_invocations2' in 1 file"
         },
         "compas-actions": {
-          "status": "not-adopted",
+          "status": "adopted",
           "source": "auto",
-          "detail": "still uses 'compas-dev/compas-actions.' in 5 files"
+          "detail": "matched 'compas-dev/compas-actions/' in 6 files"
         },
         "mission-control-badge": {
           "status": "not-adopted",
@@ -241,6 +254,143 @@
         }
       },
       "ecosystem_deps": []
+    },
+    {
+      "name": "compas_blender",
+      "owner": "compas-dev",
+      "url": "https://github.com/compas-dev/compas_blender",
+      "category": "core",
+      "tier": "core",
+      "runtime": "python",
+      "pypi": "compas_blender",
+      "distributions": [
+        {
+          "registry": "pypi",
+          "name": "compas_blender",
+          "version": null,
+          "date": null,
+          "url": "https://pypi.org/project/compas_blender/"
+        }
+      ],
+      "role": null,
+      "status": "active",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "health": {
+        "last_commit_date": "2026-12-07",
+        "staleness": "fresh",
+        "ci": "passing",
+        "open_issues": 0,
+        "open_prs": 0,
+        "oldest_open_issue_age_days": null
+      },
+      "release": {
+        "github_tag": null,
+        "github_release_tag": null,
+        "github_date": null,
+        "registry_version": null,
+        "registry_date": null,
+        "registry_name": "pypi",
+        "pypi_version": null,
+        "pypi_date": null,
+        "drift": false,
+        "distributions": [
+          {
+            "registry": "pypi",
+            "name": "compas_blender",
+            "version": null,
+            "date": null,
+            "url": "https://pypi.org/project/compas_blender/"
+          }
+        ]
+      },
+      "packaging": {
+        "compas_pin": "compas <3,>=2.15",
+        "compas_major_floor": 2,
+        "python_versions": [
+          "3.12",
+          "3.13"
+        ],
+        "python_source": "requires-python",
+        "hosts": {
+          "rhino": false,
+          "ghpython": false,
+          "blender": true
+        },
+        "node_engine": null,
+        "package_manager": null
+      },
+      "features": {
+        "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
+        "capped-compas-pin": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
+        "py311": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "py312": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "py313": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "new-scene-api": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "matched 'from compas.scene' in 19 files"
+        },
+        "no-deprecated-artist": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "clean"
+        },
+        "mkdocs": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "has mkdocs.yml; no docs/conf.py, docs/source/conf.py"
+        },
+        "invocations2": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no match"
+        },
+        "compas-actions": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no match"
+        },
+        "mission-control-badge": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "linked COMPAS badge not found in README"
+        },
+        "pypi-match": {
+          "status": "unknown",
+          "source": "auto",
+          "detail": "no comparable release"
+        },
+        "conda-forge": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no conda-forge package"
+        }
+      },
+      "ecosystem_deps": [
+        "compas"
+      ]
     },
     {
       "name": "compas_framework",
@@ -312,7 +462,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -383,6 +538,281 @@
       ]
     },
     {
+      "name": "compas_ghpython",
+      "owner": "compas-dev",
+      "url": "https://github.com/compas-dev/compas_ghpython",
+      "category": "core",
+      "tier": "core",
+      "runtime": "python",
+      "pypi": "compas_ghpython",
+      "distributions": [
+        {
+          "registry": "pypi",
+          "name": "compas_ghpython",
+          "version": null,
+          "date": null,
+          "url": "https://pypi.org/project/compas_ghpython/"
+        }
+      ],
+      "role": null,
+      "status": "active",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "health": {
+        "last_commit_date": "2026-12-06",
+        "staleness": "fresh",
+        "ci": "passing",
+        "open_issues": 0,
+        "open_prs": 0,
+        "oldest_open_issue_age_days": null
+      },
+      "release": {
+        "github_tag": null,
+        "github_release_tag": null,
+        "github_date": null,
+        "registry_version": null,
+        "registry_date": null,
+        "registry_name": "pypi",
+        "pypi_version": null,
+        "pypi_date": null,
+        "drift": false,
+        "distributions": [
+          {
+            "registry": "pypi",
+            "name": "compas_ghpython",
+            "version": null,
+            "date": null,
+            "url": "https://pypi.org/project/compas_ghpython/"
+          }
+        ]
+      },
+      "packaging": {
+        "compas_pin": "compas <3,>=2.15",
+        "compas_major_floor": 2,
+        "python_versions": [
+          "3.12",
+          "3.13"
+        ],
+        "python_source": "requires-python",
+        "hosts": {
+          "rhino": false,
+          "ghpython": true,
+          "blender": false
+        },
+        "node_engine": null,
+        "package_manager": null
+      },
+      "features": {
+        "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
+        "capped-compas-pin": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
+        "py311": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "py312": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "py313": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "new-scene-api": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "matched 'from compas.scene' in 26 files"
+        },
+        "no-deprecated-artist": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "clean"
+        },
+        "mkdocs": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "has mkdocs.yml; no docs/conf.py, docs/source/conf.py"
+        },
+        "invocations2": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no match"
+        },
+        "compas-actions": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no match"
+        },
+        "mission-control-badge": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "linked COMPAS badge not found in README"
+        },
+        "pypi-match": {
+          "status": "unknown",
+          "source": "auto",
+          "detail": "no comparable release"
+        },
+        "conda-forge": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no conda-forge package"
+        }
+      },
+      "ecosystem_deps": [
+        "compas",
+        "compas_rhino"
+      ]
+    },
+    {
+      "name": "compas_rhino",
+      "owner": "compas-dev",
+      "url": "https://github.com/compas-dev/compas_rhino",
+      "category": "core",
+      "tier": "core",
+      "runtime": "python",
+      "pypi": "compas_rhino",
+      "distributions": [
+        {
+          "registry": "pypi",
+          "name": "compas_rhino",
+          "version": null,
+          "date": null,
+          "url": "https://pypi.org/project/compas_rhino/"
+        }
+      ],
+      "role": null,
+      "status": "active",
+      "description": null,
+      "stars": 0,
+      "language": "Python",
+      "health": {
+        "last_commit_date": "2026-12-06",
+        "staleness": "fresh",
+        "ci": "passing",
+        "open_issues": 0,
+        "open_prs": 0,
+        "oldest_open_issue_age_days": null
+      },
+      "release": {
+        "github_tag": null,
+        "github_release_tag": null,
+        "github_date": null,
+        "registry_version": null,
+        "registry_date": null,
+        "registry_name": "pypi",
+        "pypi_version": null,
+        "pypi_date": null,
+        "drift": false,
+        "distributions": [
+          {
+            "registry": "pypi",
+            "name": "compas_rhino",
+            "version": null,
+            "date": null,
+            "url": "https://pypi.org/project/compas_rhino/"
+          }
+        ]
+      },
+      "packaging": {
+        "compas_pin": "compas <3,>=2.15",
+        "compas_major_floor": 2,
+        "python_versions": [
+          "3.12",
+          "3.13"
+        ],
+        "python_source": "requires-python",
+        "hosts": {
+          "rhino": true,
+          "ghpython": false,
+          "blender": false
+        },
+        "node_engine": null,
+        "package_manager": null
+      },
+      "features": {
+        "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
+        "capped-compas-pin": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
+        "py311": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "py312": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "py313": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "requires-python: 3.12, 3.13"
+        },
+        "new-scene-api": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "matched 'from compas.scene' in 24 files"
+        },
+        "no-deprecated-artist": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "clean"
+        },
+        "mkdocs": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "has mkdocs.yml; no docs/conf.py, docs/source/conf.py"
+        },
+        "invocations2": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no match"
+        },
+        "compas-actions": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no match"
+        },
+        "mission-control-badge": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "linked COMPAS badge not found in README"
+        },
+        "pypi-match": {
+          "status": "unknown",
+          "source": "auto",
+          "detail": "no comparable release"
+        },
+        "conda-forge": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "no conda-forge package"
+        }
+      },
+      "ecosystem_deps": [
+        "compas"
+      ]
+    },
+    {
       "name": "antikythera",
       "owner": "gramaziokohler",
       "url": "https://github.com/gramaziokohler/antikythera",
@@ -410,7 +840,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 12,
-        "oldest_open_issue_age_days": 165
+        "oldest_open_issue_age_days": 166
       },
       "release": {
         "github_tag": "0.5.1",
@@ -453,6 +883,11 @@
       },
       "features": {
         "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2"
+        },
+        "capped-compas-pin": {
           "status": "adopted",
           "source": "auto",
           "detail": "compas <3,>=2"
@@ -595,6 +1030,11 @@
           "source": "auto",
           "detail": "compas >=2"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -731,6 +1171,11 @@
           "source": "auto",
           "detail": "compas >=2.0"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -819,7 +1264,7 @@
         "ci": "failing",
         "open_issues": 74,
         "open_prs": 10,
-        "oldest_open_issue_age_days": 3294
+        "oldest_open_issue_age_days": 3296
       },
       "release": {
         "github_tag": "2.1.0",
@@ -862,6 +1307,11 @@
       },
       "features": {
         "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.3"
+        },
+        "capped-compas-pin": {
           "status": "adopted",
           "source": "auto",
           "detail": "compas <3,>=2.3"
@@ -1002,6 +1452,11 @@
           "source": "auto",
           "detail": "compas <3,>=2.15"
         },
+        "capped-compas-pin": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -1091,7 +1546,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1025
+        "oldest_open_issue_age_days": 1026
       },
       "release": {
         "github_tag": "1.1.0",
@@ -1134,6 +1589,11 @@
       },
       "features": {
         "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3.0,>=2.4.3"
+        },
+        "capped-compas-pin": {
           "status": "adopted",
           "source": "auto",
           "detail": "compas <3.0,>=2.4.3"
@@ -1226,7 +1686,7 @@
         "ci": "none",
         "open_issues": 13,
         "open_prs": 8,
-        "oldest_open_issue_age_days": 2163
+        "oldest_open_issue_age_days": 2164
       },
       "release": {
         "github_tag": "2.0.0",
@@ -1267,6 +1727,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "no compas dependency"
@@ -1359,7 +1824,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 578
+        "oldest_open_issue_age_days": 580
       },
       "release": {
         "github_tag": "0.8.0",
@@ -1405,6 +1870,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.15"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.15 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -1495,7 +1965,7 @@
         "ci": "none",
         "open_issues": 3,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 463
+        "oldest_open_issue_age_days": 464
       },
       "release": {
         "github_tag": "0.1.5",
@@ -1538,6 +2008,11 @@
       "features": {
         "compas2": {
           "status": "unknown",
+          "source": "auto",
+          "detail": "compas <=2.9.0"
+        },
+        "capped-compas-pin": {
+          "status": "adopted",
           "source": "auto",
           "detail": "compas <=2.9.0"
         },
@@ -1624,12 +2099,12 @@
       "stars": 6,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-11-23",
+        "last_commit_date": "2026-12-07",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 1,
-        "open_prs": 0,
-        "oldest_open_issue_age_days": 0
+        "open_prs": 1,
+        "oldest_open_issue_age_days": 1
       },
       "release": {
         "github_tag": "1.0.2",
@@ -1674,6 +2149,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -1764,7 +2244,7 @@
         "ci": "passing",
         "open_issues": 72,
         "open_prs": 11,
-        "oldest_open_issue_age_days": 1056
+        "oldest_open_issue_age_days": 1057
       },
       "release": {
         "github_tag": "3.0.2",
@@ -1807,6 +2287,11 @@
       },
       "features": {
         "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3.0,>=2.15.1"
+        },
+        "capped-compas-pin": {
           "status": "adopted",
           "source": "auto",
           "detail": "compas <3.0,>=2.15.1"
@@ -1949,6 +2434,11 @@
           "source": "auto",
           "detail": "no compas dependency"
         },
+        "capped-compas-pin": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -2069,6 +2559,11 @@
           "source": "auto",
           "detail": "compas >=2.0"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -2158,7 +2653,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 192
+        "oldest_open_issue_age_days": 193
       },
       "release": {
         "github_tag": "0.3.1",
@@ -2201,6 +2696,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "no compas dependency"
@@ -2293,7 +2793,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 32
+        "oldest_open_issue_age_days": 33
       },
       "release": {
         "github_tag": "0.4.2",
@@ -2339,6 +2839,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -2428,7 +2933,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 136
+        "oldest_open_issue_age_days": 137
       },
       "release": {
         "github_tag": "0.10.0",
@@ -2473,7 +2978,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -2609,7 +3119,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -2699,7 +3214,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 987
+        "oldest_open_issue_age_days": 989
       },
       "release": {
         "github_tag": "2.1.0",
@@ -2745,6 +3260,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.2"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.2 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -2835,7 +3355,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 511
+        "oldest_open_issue_age_days": 512
       },
       "release": {
         "github_tag": "0.7.6",
@@ -2881,6 +3401,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.0.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -3017,6 +3542,11 @@
           "source": "auto",
           "detail": "compas <3,>=2.15"
         },
+        "capped-compas-pin": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.15"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -3105,7 +3635,7 @@
         "ci": "none",
         "open_issues": 15,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 2296
+        "oldest_open_issue_age_days": 2297
       },
       "release": {
         "github_tag": null,
@@ -3149,6 +3679,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.13"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.13 \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -3238,7 +3773,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1825
+        "oldest_open_issue_age_days": 1826
       },
       "release": {
         "github_tag": "1.5.0",
@@ -3283,7 +3818,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -3421,6 +3961,11 @@
           "source": "auto",
           "detail": "compas >=2"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -3555,6 +4100,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -3691,6 +4241,11 @@
           "source": "auto",
           "detail": "compas >=2"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -3826,6 +4381,11 @@
           "source": "auto",
           "detail": "compas >=2.4"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.4 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -3906,7 +4466,7 @@
         "ci": "none",
         "open_issues": 3,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 1743
+        "oldest_open_issue_age_days": 1744
       },
       "release": {
         "github_tag": null,
@@ -3943,6 +4503,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -4024,7 +4589,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1301
+        "oldest_open_issue_age_days": 1302
       },
       "release": {
         "github_tag": "0.15.3",
@@ -4062,6 +4627,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.9"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.9 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -4147,7 +4717,7 @@
         "ci": "none",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1465
+        "oldest_open_issue_age_days": 1467
       },
       "release": {
         "github_tag": "0.2.1",
@@ -4185,6 +4755,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.5"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.5 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -4270,7 +4845,7 @@
         "ci": "passing",
         "open_issues": 16,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 627
+        "oldest_open_issue_age_days": 628
       },
       "release": {
         "github_tag": "0.4.2",
@@ -4308,6 +4883,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.14.1"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.14.1 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -4400,7 +4980,7 @@
         "ci": "passing",
         "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 675
+        "oldest_open_issue_age_days": 676
       },
       "release": {
         "github_tag": "0.11.0",
@@ -4438,6 +5018,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.13"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.13 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -4536,7 +5121,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1896
+        "oldest_open_issue_age_days": 1897
       },
       "release": {
         "github_tag": "0.6.0",
@@ -4581,7 +5166,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -4672,7 +5262,7 @@
         "ci": "none",
         "open_issues": 5,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 1936
+        "oldest_open_issue_age_days": 1937
       },
       "release": {
         "github_tag": "1.3.3",
@@ -4717,7 +5307,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -4807,7 +5402,7 @@
         "ci": "none",
         "open_issues": 4,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2699
+        "oldest_open_issue_age_days": 2700
       },
       "release": {
         "github_tag": "0.7.1",
@@ -4853,6 +5448,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -4989,6 +5589,11 @@
           "source": "auto",
           "detail": "compas >=2.0"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -5077,7 +5682,7 @@
         "ci": "failing",
         "open_issues": 2,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 2250
+        "oldest_open_issue_age_days": 2251
       },
       "release": {
         "github_tag": "0.10.1",
@@ -5120,6 +5725,11 @@
       },
       "features": {
         "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3.0,>=2.15"
+        },
+        "capped-compas-pin": {
           "status": "adopted",
           "source": "auto",
           "detail": "compas <3.0,>=2.15"
@@ -5212,7 +5822,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 776
+        "oldest_open_issue_age_days": 777
       },
       "release": {
         "github_tag": "0.8.0",
@@ -5257,7 +5867,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -5349,7 +5964,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 220
+        "oldest_open_issue_age_days": 221
       },
       "release": {
         "github_tag": "0.6.0",
@@ -5395,6 +6010,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.4"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.4 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -5534,6 +6154,11 @@
           "source": "auto",
           "detail": "compas >=2.1"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.1 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -5622,7 +6247,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 5,
-        "oldest_open_issue_age_days": 1021
+        "oldest_open_issue_age_days": 1022
       },
       "release": {
         "github_tag": "0.5.4",
@@ -5667,7 +6292,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -5801,6 +6431,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -5939,6 +6574,11 @@
           "source": "auto",
           "detail": "compas >=2"
         },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -6029,7 +6669,7 @@
         "ci": "passing",
         "open_issues": 6,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 1013
+        "oldest_open_issue_age_days": 1014
       },
       "release": {
         "github_tag": "0.9.3",
@@ -6071,7 +6711,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -6163,7 +6808,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2859
+        "oldest_open_issue_age_days": 2860
       },
       "release": {
         "github_tag": "0.1.2rc0",
@@ -6207,7 +6852,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -6297,7 +6947,7 @@
         "ci": "passing",
         "open_issues": 4,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2553
+        "oldest_open_issue_age_days": 2554
       },
       "release": {
         "github_tag": "0.9.0",
@@ -6342,7 +6992,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -6434,7 +7089,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1294
+        "oldest_open_issue_age_days": 1296
       },
       "release": {
         "github_tag": "0.4.0",
@@ -6479,7 +7134,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -6616,6 +7276,11 @@
           "source": "auto",
           "detail": "compas <3.0,>=2.15"
         },
+        "capped-compas-pin": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3.0,>=2.15"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -6704,7 +7369,7 @@
         "ci": "none",
         "open_issues": 46,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 3293
+        "oldest_open_issue_age_days": 3294
       },
       "release": {
         "github_tag": "0.3.3",
@@ -6749,6 +7414,11 @@
           "status": "not-adopted",
           "source": "auto",
           "detail": "compas >=1.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=1.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -6838,7 +7508,7 @@
         "ci": "none",
         "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2373
+        "oldest_open_issue_age_days": 2374
       },
       "release": {
         "github_tag": "0.2.1",
@@ -6884,6 +7554,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -7020,7 +7695,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -7157,6 +7837,11 @@
           "source": "auto",
           "detail": "compas <3,>=2.3"
         },
+        "capped-compas-pin": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.3"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -7274,7 +7959,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -7373,7 +8063,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 114
+        "oldest_open_issue_age_days": 116
       },
       "release": {
         "github_tag": "2.0.0",
@@ -7413,6 +8103,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "not applicable to node projects"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "not applicable to node projects"
@@ -7505,7 +8200,7 @@
         "ci": "none",
         "open_issues": 29,
         "open_prs": 4,
-        "oldest_open_issue_age_days": 2149
+        "oldest_open_issue_age_days": 2150
       },
       "release": {
         "github_tag": "0.11.0",
@@ -7546,6 +8241,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "no compas dependency"
@@ -7634,9 +8334,9 @@
         "last_commit_date": "2026-12-06",
         "staleness": "fresh",
         "ci": "passing",
-        "open_issues": 44,
+        "open_issues": 45,
         "open_prs": 10,
-        "oldest_open_issue_age_days": 1064
+        "oldest_open_issue_age_days": 1065
       },
       "release": {
         "github_tag": "2.0.2",
@@ -7682,6 +8382,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.2.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.2.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -7771,7 +8476,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 896
+        "oldest_open_issue_age_days": 897
       },
       "release": {
         "github_tag": "1.0.0",
@@ -7814,6 +8519,11 @@
       },
       "features": {
         "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>=2.0.4"
+        },
+        "capped-compas-pin": {
           "status": "adopted",
           "source": "auto",
           "detail": "compas <3,>=2.0.4"
@@ -7910,7 +8620,7 @@
         "ci": "none",
         "open_issues": 12,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 964
+        "oldest_open_issue_age_days": 965
       },
       "release": {
         "github_tag": "0.10.6",
@@ -7949,6 +8659,11 @@
       },
       "features": {
         "compas2": {
+          "status": "adopted",
+          "source": "auto",
+          "detail": "compas <3,>2"
+        },
+        "capped-compas-pin": {
           "status": "adopted",
           "source": "auto",
           "detail": "compas <3,>2"
@@ -8062,6 +8777,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "no compas dependency"
@@ -8182,6 +8902,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2.0.0"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2.0.0 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -8318,6 +9043,11 @@
           "source": "auto",
           "detail": "no compas dependency"
         },
+        "capped-compas-pin": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -8404,7 +9134,7 @@
         "ci": "passing",
         "open_issues": 9,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 549
+        "oldest_open_issue_age_days": 550
       },
       "release": {
         "github_tag": "1.2.0",
@@ -8450,6 +9180,11 @@
           "status": "adopted",
           "source": "auto",
           "detail": "compas >=2"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas >=2 \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -8590,6 +9325,11 @@
           "source": "auto",
           "detail": "not applicable to node projects"
         },
+        "capped-compas-pin": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "not applicable to node projects"
+        },
         "py311": {
           "status": "n/a",
           "source": "auto",
@@ -8725,6 +9465,11 @@
           "source": "auto",
           "detail": "no compas dependency"
         },
+        "capped-compas-pin": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -8856,7 +9601,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "adopted",
@@ -8977,6 +9727,11 @@
           "source": "auto",
           "detail": "no compas dependency"
         },
+        "capped-compas-pin": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
         "py311": {
           "status": "adopted",
           "source": "auto",
@@ -9063,7 +9818,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 18
+        "oldest_open_issue_age_days": 19
       },
       "release": {
         "github_tag": "0.9.0",
@@ -9105,6 +9860,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "no compas dependency"
@@ -9238,7 +9998,12 @@
         "compas2": {
           "status": "unknown",
           "source": "auto",
-          "detail": "compas *"
+          "detail": "compas (no version constraint)"
+        },
+        "capped-compas-pin": {
+          "status": "not-adopted",
+          "source": "auto",
+          "detail": "compas (no version constraint) \u2014 no upper bound"
         },
         "py311": {
           "status": "not-adopted",
@@ -9345,6 +10110,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "not applicable to node projects"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "not applicable to node projects"
@@ -9462,6 +10232,11 @@
           "source": "auto",
           "detail": "no compas dependency"
         },
+        "capped-compas-pin": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
         "py311": {
           "status": "unknown",
           "source": "auto",
@@ -9540,7 +10315,7 @@
         "ci": "none",
         "open_issues": 6,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2021
+        "oldest_open_issue_age_days": 2022
       },
       "release": {
         "github_tag": null,
@@ -9569,6 +10344,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "no compas dependency"
@@ -9646,7 +10426,7 @@
       "stars": 1,
       "language": "TypeScript",
       "health": {
-        "last_commit_date": "2026-12-06",
+        "last_commit_date": "2026-12-08",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 0,
@@ -9680,6 +10460,11 @@
       },
       "features": {
         "compas2": {
+          "status": "n/a",
+          "source": "auto",
+          "detail": "no compas dependency"
+        },
+        "capped-compas-pin": {
           "status": "n/a",
           "source": "auto",
           "detail": "no compas dependency"
