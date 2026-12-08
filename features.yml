@@ -3,6 +3,7 @@
 #
 # detection kinds:
 #   pin     - inspect a dependency version specifier (from requirements.txt)
+#   pin-upper-bound - does that specifier cap the next major of the dependency?
 #   python  - is a Python version in the resolved support list?
 #   file    - does any of the given paths exist in the repo?
 #   readme  - does the repository README contain any required snippet?
@@ -17,6 +18,17 @@ features:
     detect:
       package: compas
       satisfied_by: ">=2,<3"
+
+  # Version-agnostic on purpose: it asks whether the pin excludes the major
+  # after its own floor, so it keeps working across 3.x -> 4 and beyond without
+  # anyone editing this file. An uncapped dependency adopts the next COMPAS
+  # major the day it is published, whether or not the package survives it.
+  - id: capped-compas-pin
+    label: "Capped COMPAS pin"
+    kind: pin-upper-bound
+    applies_to: [python]
+    detect:
+      package: compas
 
   - id: py311
     label: "Python 3.11"

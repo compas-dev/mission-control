@@ -135,6 +135,33 @@ def dependency_floor_major(specifier: str) -> Optional[int]:
     return None
 
 
+# Stand-in for "arbitrarily far in the future": used to ask whether a specifier
+# is open-ended when it declares no lower bound to reason from.
+_OPEN_ENDED_PROBE = Version("9999.0")
+
+
+def caps_next_major(specifier: Optional[str]) -> Optional[bool]:
+    """Does the specifier exclude the major version after its own floor?
+
+    This is the "will a new COMPAS major break this package?" question, asked
+    without naming a major: '>=2.3,<3' -> True, '>=2.3' -> False, '<=2.9.0' ->
+    True, '~=2.4' -> True, '*' (a bare dependency, no constraint) -> False.
+    Returns None when the specifier cannot be parsed at all.
+    """
+    if specifier is None:
+        return None
+    spec = specifier.strip()
+    if spec in ("", "*"):
+        return False  # no constraint whatsoever: every future major is allowed
+    try:
+        specifier_set = SpecifierSet(spec)
+    except Exception:  # noqa: BLE001
+        return None
+    floor = dependency_floor_major(spec)
+    probe = Version(f"{floor + 1}.0") if floor is not None else _OPEN_ENDED_PROBE
+    return not specifier_set.contains(probe, prereleases=True)
+
+
 def satisfies(specifier: str, satisfied_by: str) -> Optional[bool]:
     """Does the specifier's lower bound fall within the `satisfied_by` range?
 

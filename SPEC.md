@@ -183,6 +183,12 @@ features:
       package: compas
       satisfied_by: ">=2,<3"       # adopted if the pin's floor is >= 2
 
+  - id: capped-compas-pin
+    label: "Capped COMPAS pin"
+    kind: pin-upper-bound          # does that specifier cap the next major?
+    detect:
+      package: compas              # adopted if the pin excludes the major above its floor
+
   - id: py312
     label: "Python 3.12"
     kind: python                   # inspect supported Python versions
@@ -229,8 +235,8 @@ features:
     kind: manual                   # status comes from repos.yml overrides
 ```
 
-`kind` values the collector must implement: `pin`, `python`, `code`, `file`,
-`registry-match`, `conda`, and `manual`. Manual overrides live per-repo:
+`kind` values the collector must implement: `pin`, `pin-upper-bound`, `python`,
+`code`, `file`, `registry-match`, `conda`, and `manual`. Manual overrides live per-repo:
 
 ```yaml
 # in repos.yml, optional per repo:
@@ -316,6 +322,13 @@ For each `(repo, feature)` pair, compute a cell status:
 
 - `kind: pin` → parse the named package's specifier from requirements; compare
   floor to `satisfied_by`.
+- `kind: pin-upper-bound` → does that specifier exclude the major version above
+  its own floor? `>=2.3,<3` and `<=2.9.0` are adopted; `>=2.3` and a bare
+  dependency with no specifier at all are not. Deliberately states no version, so
+  it keeps measuring the right thing across 2 → 3 → 4 with no edit to
+  `features.yml`. Note that `pin` only looks at the floor, so a package can be
+  "On COMPAS 2.x" and still be wide open to 3.0 — that gap is what this kind
+  exists to expose.
 - `kind: python` → is the version in the resolved `python_versions`?
 - `kind: file` → does any `any_of` path exist in the repo?
 - `kind: code` → literal substring scan of the repository source. `present`

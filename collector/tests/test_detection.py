@@ -133,6 +133,48 @@ class ApplicabilityTests(unittest.TestCase):
         self.assertIn("npm 2.0.0", cell["detail"])
 
 
+class UpperBoundPinTests(unittest.TestCase):
+    FEATURE = {
+        "id": "capped-compas-pin",
+        "kind": "pin-upper-bound",
+        "applies_to": ["python"],
+        "detect": {"package": "compas"},
+    }
+
+    def _cell(self, specifier, name="compas_fab"):
+        packaging = {"requirements": {"compas": specifier} if specifier is not None else {}}
+        return features.detect(self.FEATURE, {}, packaging, None, "compas-dev", name)
+
+    def test_specifier_capping_the_next_major_is_recognised(self):
+        for specifier in (">=2.3,<3", "<3.0,>=2.15.1", "<3,>2", "<=2.9.0", "~=2.4", "==2.9.1"):
+            with self.subTest(specifier=specifier):
+                self.assertTrue(parse.caps_next_major(specifier))
+                self.assertEqual(self._cell(specifier)["status"], "adopted")
+
+    def test_open_ended_specifier_is_not_adopted(self):
+        for specifier in (">=2", ">=2.15", ">2.0.4", ">=2,<4"):
+            with self.subTest(specifier=specifier):
+                self.assertFalse(parse.caps_next_major(specifier))
+                cell = self._cell(specifier)
+                self.assertEqual(cell["status"], "not-adopted")
+                self.assertIn("no upper bound", cell["detail"])
+
+    def test_bare_dependency_without_any_specifier_is_not_adopted(self):
+        cell = self._cell("*")
+
+        self.assertFalse(parse.caps_next_major("*"))
+        self.assertEqual(cell["status"], "not-adopted")
+        self.assertEqual(cell["detail"], "compas (no version constraint) — no upper bound")
+
+    def test_column_is_not_applicable_without_a_compas_dependency(self):
+        self.assertEqual(self._cell(None, name="compas_rrc")["detail"], "no compas dependency")
+        self.assertEqual(self._cell(None, name="compas")["detail"], "is the package")
+
+    def test_unparseable_specifier_is_unknown_rather_than_a_false_pass(self):
+        self.assertIsNone(parse.caps_next_major("latest"))
+        self.assertEqual(self._cell("latest")["status"], "unknown")
+
+
 class PartialCollectionTests(unittest.TestCase):
     def test_fresh_repo_replaces_only_matching_existing_entry(self):
         existing = [{"name": "compas", "stars": 1}, {"name": "compas_pb_ts", "stars": 2}]

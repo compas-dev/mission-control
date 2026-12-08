@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 from html.parser import HTMLParser
 
-from parse import same_version, satisfies
+from parse import caps_next_major, same_version, satisfies
 
 STATUS_ADOPTED = "adopted"
 STATUS_NOT = "not-adopted"
@@ -112,19 +112,30 @@ def detect(feature: dict, repo_cfg: dict, packaging: dict, gh, owner: str, name:
             return _cell(STATUS_NA, detail="not distributed on PyPI/conda")
         return _cell(STATUS_NOT, detail="no conda-forge package")
 
-    if kind == "pin":
+    if kind in ("pin", "pin-upper-bound"):
         pkg = detect_cfg.get("package", "")
-        deps = packaging.get("requirements", {})
-        spec = deps.get(pkg.lower())
+        spec = (packaging.get("requirements", {})).get(pkg.lower())
         if spec is None:
             # compas core itself, or a repo that doesn't depend on the package
             if name == pkg:
                 return _cell(STATUS_NA, detail="is the package")
             return _cell(STATUS_NA, detail=f"no {pkg} dependency")
-        ok = satisfies(spec, detect_cfg.get("satisfied_by", ""))
-        if ok is None:
-            return _cell(STATUS_UNKNOWN, detail=f"{pkg} {spec}")
-        return _cell(STATUS_ADOPTED if ok else STATUS_NOT, detail=f"{pkg} {spec}")
+        pin = f"{pkg} {spec}" if spec != "*" else f"{pkg} (no version constraint)"
+
+        if kind == "pin":
+            ok = satisfies(spec, detect_cfg.get("satisfied_by", ""))
+            if ok is None:
+                return _cell(STATUS_UNKNOWN, detail=pin)
+            return _cell(STATUS_ADOPTED if ok else STATUS_NOT, detail=pin)
+
+        # A dependency with no ceiling silently adopts the next major release of
+        # `pkg` on the day it ships, so treat "capped" as the adopted state.
+        capped = caps_next_major(spec)
+        if capped is None:
+            return _cell(STATUS_UNKNOWN, detail=f"{pin} (unparseable)")
+        if capped:
+            return _cell(STATUS_ADOPTED, detail=pin)
+        return _cell(STATUS_NOT, detail=f"{pin} — no upper bound")
 
     if kind == "python":
         if runtime != "python":
