@@ -214,6 +214,10 @@ repos:
   - name: compas_soundscape
     owner: gramaziokohler
     category: acoustics
+  - name: compas_acoustics      # room acoustics
+    owner: gramaziokohler
+    category: acoustics
+    pypi: compas_acoustics
   - name: compas_threejs
     category: viz
   - name: compas_threejs_ts
