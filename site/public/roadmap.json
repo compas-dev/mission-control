@@ -32,10 +32,6 @@
     {
       "type": "feature-development",
       "label": "Feature development"
-    },
-    {
-      "type": "unreleased",
-      "label": "Unreleased"
     }
   ],
   "versions": [
@@ -102,13 +98,13 @@
     {
       "version": "3",
       "label": "COMPAS 3.x",
-      "status": "unreleased",
-      "start_date": null,
-      "latest": null,
-      "latest_date": null,
+      "status": "feature-development",
+      "start_date": "2026-12-09",
+      "latest": "3.0.0",
+      "latest_date": "2026-12-09",
       "lifecycle": {
-        "unreleased": {
-          "start": null,
+        "feature_development": {
+          "start": "2026-12-09",
           "end": null
         }
       }

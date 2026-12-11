@@ -12,7 +12,6 @@ repos:
     role: core          # the package everyone else pins; drives the matrix
     pypi: compas
   # CAD integrations: inside `compas` up to 2.x, separate packages from COMPAS 3.
-  # Not on PyPI until the 3.0 release; until then the collector finds no release.
   - name: compas_rhino
     category: core
     pypi: compas_rhino
