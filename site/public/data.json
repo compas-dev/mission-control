@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T13:27:06Z",
+  "generated_at": "2026-12-11T17:57:22Z",
   "features": [
     {
       "id": "compas2",
@@ -148,7 +148,7 @@
       "role": "core",
       "status": "active",
       "description": "Main library of the COMPAS framework.",
-      "stars": 395,
+      "stars": 396,
       "language": "Python",
       "health": {
         "last_commit_date": "2026-12-11",
@@ -156,7 +156,7 @@
         "ci": "passing",
         "open_issues": 99,
         "open_prs": 21,
-        "oldest_open_issue_age_days": 3068
+        "oldest_open_issue_age_days": 3069
       },
       "release": {
         "github_tag": "3.0.0",
@@ -589,7 +589,7 @@
           "name": "compas_ghpython",
           "version": "3.0.0",
           "date": "2026-12-10",
-          "downloads_last_month": 77,
+          "downloads_last_month": null,
           "url": "https://pypi.org/project/compas_ghpython/"
         }
       ],
@@ -616,7 +616,7 @@
         "pypi_version": "3.0.0",
         "pypi_date": "2026-12-10",
         "commits_since_release": 2,
-        "downloads_last_month": 77,
+        "downloads_last_month": null,
         "drift": false,
         "distributions": [
           {
@@ -624,7 +624,7 @@
             "name": "compas_ghpython",
             "version": "3.0.0",
             "date": "2026-12-10",
-            "downloads_last_month": 77,
+            "downloads_last_month": null,
             "url": "https://pypi.org/project/compas_ghpython/"
           }
         ]
@@ -903,7 +903,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 12,
-        "oldest_open_issue_age_days": 169
+        "oldest_open_issue_age_days": 170
       },
       "release": {
         "github_tag": "0.5.1",
@@ -1639,7 +1639,7 @@
           "name": "compas_robots",
           "version": "1.1.0",
           "date": "2026-11-07",
-          "downloads_last_month": 916,
+          "downloads_last_month": null,
           "url": "https://pypi.org/project/compas_robots/"
         }
       ],
@@ -1666,7 +1666,7 @@
         "pypi_version": "1.1.0",
         "pypi_date": "2026-11-07",
         "commits_since_release": 1,
-        "downloads_last_month": 916,
+        "downloads_last_month": null,
         "drift": false,
         "distributions": [
           {
@@ -1674,7 +1674,7 @@
             "name": "compas_robots",
             "version": "1.1.0",
             "date": "2026-11-07",
-            "downloads_last_month": 916,
+            "downloads_last_month": null,
             "url": "https://pypi.org/project/compas_robots/"
           }
         ]
@@ -2100,7 +2100,7 @@
         "ci": "none",
         "open_issues": 3,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 467
+        "oldest_open_issue_age_days": 468
       },
       "release": {
         "github_tag": "0.1.5",
@@ -2980,7 +2980,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 36
+        "oldest_open_issue_age_days": 37
       },
       "release": {
         "github_tag": "1.0.0",
@@ -3260,7 +3260,7 @@
           "name": "compas_gmsh",
           "version": "0.4.6",
           "date": "2026-03-17",
-          "downloads_last_month": null,
+          "downloads_last_month": 418,
           "url": "https://pypi.org/project/compas_gmsh/"
         }
       ],
@@ -3287,7 +3287,7 @@
         "pypi_version": "0.4.6",
         "pypi_date": "2026-03-17",
         "commits_since_release": 2,
-        "downloads_last_month": null,
+        "downloads_last_month": 418,
         "drift": false,
         "distributions": [
           {
@@ -3295,7 +3295,7 @@
             "name": "compas_gmsh",
             "version": "0.4.6",
             "date": "2026-03-17",
-            "downloads_last_month": null,
+            "downloads_last_month": 418,
             "url": "https://pypi.org/project/compas_gmsh/"
           }
         ]
@@ -3566,7 +3566,7 @@
       "role": null,
       "status": "active",
       "description": "COMPAS bindings for libigl.",
-      "stars": 5,
+      "stars": 6,
       "language": "Python",
       "health": {
         "last_commit_date": "2026-12-11",
@@ -4016,18 +4016,18 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1829
+        "oldest_open_issue_age_days": 1830
       },
       "release": {
-        "github_tag": "1.5.0",
-        "github_release_tag": "v1.5.0",
-        "github_date": "2025-12-11",
+        "github_tag": "1.6.0",
+        "github_release_tag": "v1.6.0",
+        "github_date": "2026-12-11",
         "registry_version": null,
         "registry_date": null,
         "registry_name": "pypi",
         "pypi_version": null,
         "pypi_date": null,
-        "commits_since_release": 39,
+        "commits_since_release": 0,
         "downloads_last_month": 2,
         "drift": false,
         "distributions": [
@@ -4120,12 +4120,12 @@
         "pypi-match": {
           "status": "not-adopted",
           "source": "auto",
-          "detail": "GitHub 1.5.0, not found on pypi"
+          "detail": "GitHub 1.6.0, not found on pypi"
         },
         "conda-forge": {
           "status": "adopted",
           "source": "auto",
-          "detail": "conda-forge 1.5.0"
+          "detail": "conda-forge 1.6.0"
         }
       },
       "ecosystem_deps": [
@@ -5287,7 +5287,7 @@
         "ci": "passing",
         "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 679
+        "oldest_open_issue_age_days": 680
       },
       "release": {
         "github_tag": "0.11.0",
@@ -5586,7 +5586,7 @@
         "ci": "none",
         "open_issues": 5,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 1940
+        "oldest_open_issue_age_days": 1941
       },
       "release": {
         "github_tag": "1.3.3",
@@ -7083,7 +7083,7 @@
         "ci": "passing",
         "open_issues": 6,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 1017
+        "oldest_open_issue_age_days": 1018
       },
       "release": {
         "github_tag": "0.9.3",
@@ -7231,7 +7231,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2863
+        "oldest_open_issue_age_days": 2864
       },
       "release": {
         "github_tag": "0.1.2rc0",
@@ -7828,7 +7828,7 @@
         "ci": "none",
         "open_issues": 46,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 3297
+        "oldest_open_issue_age_days": 3298
       },
       "release": {
         "github_tag": "0.3.3",
@@ -7976,7 +7976,7 @@
         "ci": "none",
         "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2377
+        "oldest_open_issue_age_days": 2378
       },
       "release": {
         "github_tag": "0.2.1",
@@ -9004,7 +9004,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 900
+        "oldest_open_issue_age_days": 901
       },
       "release": {
         "github_tag": "1.0.0",
@@ -9703,7 +9703,7 @@
         "ci": "passing",
         "open_issues": 8,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 553
+        "oldest_open_issue_age_days": 554
       },
       "release": {
         "github_tag": "1.3.0",
@@ -10953,13 +10953,13 @@
       "status": "active",
       "description": "Cookiecutter template for COMPAS extensions.",
       "stars": 6,
-      "language": "Python",
+      "language": "Jinja",
       "health": {
         "last_commit_date": "2026-12-11",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 6,
-        "open_prs": 1,
+        "open_prs": 0,
         "oldest_open_issue_age_days": 2025
       },
       "release": {
@@ -10982,9 +10982,9 @@
         "python_versions": [],
         "python_source": "unknown",
         "hosts": {
-          "rhino": null,
-          "ghpython": null,
-          "blender": null
+          "rhino": false,
+          "ghpython": false,
+          "blender": false
         },
         "node_engine": null,
         "package_manager": null
@@ -11036,14 +11036,14 @@
           "detail": "missing mkdocs.yml"
         },
         "invocations2": {
-          "status": "adopted",
+          "status": "not-adopted",
           "source": "auto",
-          "detail": "matched 'compas_invocations2' in 1 file"
+          "detail": "no match"
         },
         "compas-actions": {
           "status": "not-adopted",
           "source": "auto",
-          "detail": "still uses 'compas-dev/compas-actions.' in 3 files"
+          "detail": "no match"
         },
         "mission-control-badge": {
           "status": "not-adopted",
@@ -11090,8 +11090,8 @@
         "last_commit_date": "2026-12-11",
         "staleness": "fresh",
         "ci": "passing",
-        "open_issues": 9,
-        "open_prs": 4,
+        "open_issues": 10,
+        "open_prs": 5,
         "oldest_open_issue_age_days": 11
       },
       "release": {
