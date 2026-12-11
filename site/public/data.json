@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T13:18:45Z",
+  "generated_at": "2026-12-11T13:27:06Z",
   "features": [
     {
       "id": "compas2",
@@ -2963,8 +2963,8 @@
         {
           "registry": "pypi",
           "name": "compas_brep",
-          "version": "0.4.2",
-          "date": "2026-11-10",
+          "version": "1.0.0",
+          "date": "2026-12-11",
           "downloads_last_month": 2028,
           "url": "https://pypi.org/project/compas_brep/"
         }
@@ -2983,23 +2983,23 @@
         "oldest_open_issue_age_days": 36
       },
       "release": {
-        "github_tag": "0.4.2",
-        "github_release_tag": "v0.4.2",
-        "github_date": "2026-11-10",
-        "registry_version": "0.4.2",
-        "registry_date": "2026-11-10",
+        "github_tag": "1.0.0",
+        "github_release_tag": "v1.0.0",
+        "github_date": "2026-12-11",
+        "registry_version": "1.0.0",
+        "registry_date": "2026-12-11",
         "registry_name": "pypi",
-        "pypi_version": "0.4.2",
-        "pypi_date": "2026-11-10",
-        "commits_since_release": 21,
+        "pypi_version": "1.0.0",
+        "pypi_date": "2026-12-11",
+        "commits_since_release": 0,
         "downloads_last_month": 2028,
         "drift": false,
         "distributions": [
           {
             "registry": "pypi",
             "name": "compas_brep",
-            "version": "0.4.2",
-            "date": "2026-11-10",
+            "version": "1.0.0",
+            "date": "2026-12-11",
             "downloads_last_month": 2028,
             "url": "https://pypi.org/project/compas_brep/"
           }
@@ -3088,7 +3088,7 @@
         "pypi-match": {
           "status": "adopted",
           "source": "auto",
-          "detail": "pypi 0.4.2 = GitHub 0.4.2"
+          "detail": "pypi 1.0.0 = GitHub 1.0.0"
         },
         "conda-forge": {
           "status": "adopted",
@@ -3260,7 +3260,7 @@
           "name": "compas_gmsh",
           "version": "0.4.6",
           "date": "2026-03-17",
-          "downloads_last_month": 418,
+          "downloads_last_month": null,
           "url": "https://pypi.org/project/compas_gmsh/"
         }
       ],
@@ -3287,7 +3287,7 @@
         "pypi_version": "0.4.6",
         "pypi_date": "2026-03-17",
         "commits_since_release": 2,
-        "downloads_last_month": 418,
+        "downloads_last_month": null,
         "drift": false,
         "distributions": [
           {
@@ -3295,7 +3295,7 @@
             "name": "compas_gmsh",
             "version": "0.4.6",
             "date": "2026-03-17",
-            "downloads_last_month": 418,
+            "downloads_last_month": null,
             "url": "https://pypi.org/project/compas_gmsh/"
           }
         ]
@@ -10955,9 +10955,9 @@
       "stars": 6,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-09",
+        "last_commit_date": "2026-12-11",
         "staleness": "fresh",
-        "ci": "none",
+        "ci": "passing",
         "open_issues": 6,
         "open_prs": 1,
         "oldest_open_issue_age_days": 2025

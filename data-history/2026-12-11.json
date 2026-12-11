@@ -613,7 +613,7 @@
       "ci": "passing",
       "open_issues": 1,
       "open_prs": 0,
-      "commits_since_release": 21,
+      "commits_since_release": 0,
       "downloads_last_month": 2028,
       "compas_major_floor": 2,
       "features_adopted": 12,
@@ -666,7 +666,7 @@
       "open_issues": 0,
       "open_prs": 1,
       "commits_since_release": 2,
-      "downloads_last_month": 418,
+      "downloads_last_month": null,
       "compas_major_floor": null,
       "features_adopted": 7,
       "features": {
@@ -2040,7 +2040,7 @@
     },
     "compas_package_template": {
       "staleness": "fresh",
-      "ci": "none",
+      "ci": "passing",
       "open_issues": 6,
       "open_prs": 1,
       "commits_since_release": null,
