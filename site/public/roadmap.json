@@ -14,7 +14,7 @@
   ],
   "range": {
     "start": "2017-01-01",
-    "end": "2028-01-01"
+    "end": "2030-01-01"
   },
   "policy": {
     "lts_max_months": 18,
@@ -105,7 +105,7 @@
       "lifecycle": {
         "feature_development": {
           "start": "2026-12-09",
-          "end": null
+          "end": "2029-05-09"
         }
       }
     }
