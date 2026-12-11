@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T12:25:21Z",
+  "generated_at": "2026-12-11T13:18:45Z",
   "features": [
     {
       "id": "compas2",
@@ -1354,7 +1354,7 @@
         "ci": "failing",
         "open_issues": 74,
         "open_prs": 9,
-        "oldest_open_issue_age_days": 3298
+        "oldest_open_issue_age_days": 3299
       },
       "release": {
         "github_tag": "2.1.0",
@@ -3424,7 +3424,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 991
+        "oldest_open_issue_age_days": 992
       },
       "release": {
         "github_tag": "2.1.0",
@@ -7515,7 +7515,7 @@
           "name": "compas_tno",
           "version": "0.4.0",
           "date": "2026-08-27",
-          "downloads_last_month": null,
+          "downloads_last_month": 511,
           "url": "https://pypi.org/project/compas_tno/"
         }
       ],
@@ -7542,7 +7542,7 @@
         "pypi_version": "0.4.0",
         "pypi_date": "2026-08-27",
         "commits_since_release": 1,
-        "downloads_last_month": null,
+        "downloads_last_month": 511,
         "drift": false,
         "distributions": [
           {
@@ -7550,7 +7550,7 @@
             "name": "compas_tno",
             "version": "0.4.0",
             "date": "2026-08-27",
-            "downloads_last_month": null,
+            "downloads_last_month": 511,
             "url": "https://pypi.org/project/compas_tno/"
           }
         ]
@@ -8566,7 +8566,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 118
+        "oldest_open_issue_age_days": 119
       },
       "release": {
         "github_tag": "2.0.1",
@@ -9288,7 +9288,7 @@
       "stars": 1,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-09",
+        "last_commit_date": "2026-12-11",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 0,
@@ -9296,9 +9296,9 @@
         "oldest_open_issue_age_days": null
       },
       "release": {
-        "github_tag": "2.0.0",
-        "github_release_tag": "v2.0.0",
-        "github_date": "2026-12-09",
+        "github_tag": "2.0.1",
+        "github_release_tag": "v2.0.1",
+        "github_date": "2026-12-11",
         "registry_version": null,
         "registry_date": null,
         "registry_name": null,
