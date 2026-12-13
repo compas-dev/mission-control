@@ -1,24 +1,6 @@
 {
-  "generated_at": "2026-12-06T11:09:08Z",
+  "generated_at": "2026-12-13T16:51:24Z",
   "materials": [
-    {
-      "name": "sandskript_compas_rrc",
-      "owner": "AHA-ArchitectureAndHumanAugmentation",
-      "url": "https://github.com/AHA-ArchitectureAndHumanAugmentation/sandskript_compas_rrc",
-      "kind": "project",
-      "category": "fabrication",
-      "status": "active",
-      "description": "This repository contains the COMPAS RRC workflow developed for the Sandskript project, part of Sybil at Ars Electronica 2026. It sends toolpaths stored as JSON files to an ABB GoFa robot through a Docker-based ROS communication setup.",
-      "language": "Python",
-      "stars": 0,
-      "last_activity_date": "2026-12-04",
-      "homepage": null,
-      "topics": [],
-      "ecosystem_deps": [
-        "compas_rrc"
-      ],
-      "notes": null
-    },
     {
       "name": "workshop_compas_fab_2",
       "owner": "gramaziokohler",
@@ -1242,7 +1224,27 @@
       ],
       "ecosystem_deps": [],
       "notes": null
+    },
+    {
+      "name": "sandskript_compas_rrc",
+      "owner": "AHA-ArchitectureAndHumanAugmentation",
+      "url": "https://github.com/AHA-ArchitectureAndHumanAugmentation/sandskript_compas_rrc",
+      "kind": "project",
+      "category": "fabrication",
+      "status": "unknown",
+      "description": null,
+      "language": null,
+      "stars": 0,
+      "last_activity_date": null,
+      "homepage": null,
+      "topics": [],
+      "ecosystem_deps": [
+        "compas_rrc"
+      ],
+      "notes": null
     }
   ],
-  "warnings": []
+  "warnings": [
+    "AHA-ArchitectureAndHumanAugmentation/sandskript_compas_rrc: repository metadata unavailable"
+  ]
 }
