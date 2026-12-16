@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:59:43Z",
+  "generated_at": "2026-12-16T13:32:19Z",
   "features": [
     {
       "id": "compas2",
@@ -267,9 +267,9 @@
           "detail": "pypi 3.0.0 = GitHub 3.0.0"
         },
         "conda-forge": {
-          "status": "adopted",
+          "status": "not-adopted",
           "source": "auto",
-          "detail": "conda-forge 3.0.0"
+          "detail": "no conda-forge package"
         }
       },
       "ecosystem_deps": []
@@ -739,7 +739,7 @@
           "name": "compas_rhino",
           "version": "3.0.0",
           "date": "2026-12-10",
-          "downloads_last_month": null,
+          "downloads_last_month": 198,
           "url": "https://pypi.org/project/compas_rhino/"
         }
       ],
@@ -766,7 +766,7 @@
         "pypi_version": "3.0.0",
         "pypi_date": "2026-12-10",
         "commits_since_release": 2,
-        "downloads_last_month": null,
+        "downloads_last_month": 198,
         "drift": false,
         "distributions": [
           {
@@ -774,7 +774,7 @@
             "name": "compas_rhino",
             "version": "3.0.0",
             "date": "2026-12-10",
-            "downloads_last_month": null,
+            "downloads_last_month": 198,
             "url": "https://pypi.org/project/compas_rhino/"
           }
         ]
@@ -1465,9 +1465,9 @@
           "detail": "pypi 2.1.0 = GitHub 2.1.0"
         },
         "conda-forge": {
-          "status": "adopted",
+          "status": "not-adopted",
           "source": "auto",
-          "detail": "conda-forge 2.1.0"
+          "detail": "no conda-forge package"
         }
       },
       "ecosystem_deps": [
@@ -1765,9 +1765,9 @@
           "detail": "pypi 1.1.0 = GitHub 1.1.0"
         },
         "conda-forge": {
-          "status": "adopted",
+          "status": "not-adopted",
           "source": "auto",
-          "detail": "conda-forge 1.1.0"
+          "detail": "no conda-forge package"
         }
       },
       "ecosystem_deps": [
@@ -2381,7 +2381,7 @@
           "name": "compas_timber",
           "version": "3.0.2",
           "date": "2026-11-18",
-          "downloads_last_month": 2220,
+          "downloads_last_month": null,
           "url": "https://pypi.org/project/compas_timber/"
         }
       ],
@@ -2408,7 +2408,7 @@
         "pypi_version": "3.0.2",
         "pypi_date": "2026-11-18",
         "commits_since_release": 144,
-        "downloads_last_month": 2220,
+        "downloads_last_month": null,
         "drift": false,
         "distributions": [
           {
@@ -2416,7 +2416,7 @@
             "name": "compas_timber",
             "version": "3.0.2",
             "date": "2026-11-18",
-            "downloads_last_month": 2220,
+            "downloads_last_month": null,
             "url": "https://pypi.org/project/compas_timber/"
           }
         ]
@@ -3236,9 +3236,9 @@
           "detail": "pypi 0.11.0 = GitHub 0.11.0"
         },
         "conda-forge": {
-          "status": "adopted",
+          "status": "not-adopted",
           "source": "auto",
-          "detail": "conda-forge 0.10.0"
+          "detail": "no conda-forge package"
         }
       },
       "ecosystem_deps": [
@@ -7489,9 +7489,9 @@
           "detail": "pypi 0.9.0 = GitHub 0.9.0"
         },
         "conda-forge": {
-          "status": "adopted",
+          "status": "not-adopted",
           "source": "auto",
-          "detail": "conda-forge 0.2.0"
+          "detail": "no conda-forge package"
         }
       },
       "ecosystem_deps": [
@@ -10562,7 +10562,7 @@
           "name": "sphinx_compas2_theme",
           "version": "0.1.10",
           "date": "2024-02-09",
-          "downloads_last_month": 1430,
+          "downloads_last_month": null,
           "url": "https://pypi.org/project/sphinx_compas2_theme/"
         }
       ],
@@ -10589,7 +10589,7 @@
         "pypi_version": "0.1.10",
         "pypi_date": "2024-02-09",
         "commits_since_release": 1,
-        "downloads_last_month": 1430,
+        "downloads_last_month": null,
         "drift": false,
         "distributions": [
           {
@@ -10597,7 +10597,7 @@
             "name": "sphinx_compas2_theme",
             "version": "0.1.10",
             "date": "2024-02-09",
-            "downloads_last_month": 1430,
+            "downloads_last_month": null,
             "url": "https://pypi.org/project/sphinx_compas2_theme/"
           }
         ]

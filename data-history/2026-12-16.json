@@ -122,7 +122,7 @@
       "commits_since_release": 12,
       "downloads_last_month": 50340,
       "compas_major_floor": null,
-      "features_adopted": 10,
+      "features_adopted": 9,
       "features": {
         "compas2": "n/a",
         "compas3": "n/a",
@@ -137,7 +137,7 @@
         "compas-actions": "adopted",
         "mission-control-badge": "not-adopted",
         "pypi-match": "adopted",
-        "conda-forge": "adopted"
+        "conda-forge": "not-adopted"
       }
     },
     "compas_blender": {
@@ -224,7 +224,7 @@
       "open_issues": 0,
       "open_prs": 0,
       "commits_since_release": 2,
-      "downloads_last_month": null,
+      "downloads_last_month": 198,
       "compas_major_floor": 3,
       "features_adopted": 11,
       "features": {
@@ -330,7 +330,7 @@
       "commits_since_release": 4,
       "downloads_last_month": 1063,
       "compas_major_floor": 2,
-      "features_adopted": 12,
+      "features_adopted": 11,
       "features": {
         "compas2": "adopted",
         "compas3": "not-adopted",
@@ -345,7 +345,7 @@
         "compas-actions": "not-adopted",
         "mission-control-badge": "adopted",
         "pypi-match": "adopted",
-        "conda-forge": "adopted"
+        "conda-forge": "not-adopted"
       }
     },
     "compas_nest": {
@@ -382,7 +382,7 @@
       "commits_since_release": 1,
       "downloads_last_month": 847,
       "compas_major_floor": 2,
-      "features_adopted": 12,
+      "features_adopted": 11,
       "features": {
         "compas2": "adopted",
         "compas3": "not-adopted",
@@ -397,7 +397,7 @@
         "compas-actions": "not-adopted",
         "mission-control-badge": "adopted",
         "pypi-match": "adopted",
-        "conda-forge": "adopted"
+        "conda-forge": "not-adopted"
       }
     },
     "compas_rrc": {
@@ -510,7 +510,7 @@
       "open_issues": 72,
       "open_prs": 11,
       "commits_since_release": 144,
-      "downloads_last_month": 2220,
+      "downloads_last_month": null,
       "compas_major_floor": 2,
       "features_adopted": 11,
       "features": {
@@ -642,7 +642,7 @@
       "commits_since_release": 0,
       "downloads_last_month": 2972,
       "compas_major_floor": 3,
-      "features_adopted": 10,
+      "features_adopted": 9,
       "features": {
         "compas2": "not-adopted",
         "compas3": "adopted",
@@ -657,7 +657,7 @@
         "compas-actions": "adopted",
         "mission-control-badge": "not-adopted",
         "pypi-match": "adopted",
-        "conda-forge": "adopted"
+        "conda-forge": "not-adopted"
       }
     },
     "compas_gmsh": {
@@ -1396,7 +1396,7 @@
       "commits_since_release": 1,
       "downloads_last_month": 767,
       "compas_major_floor": null,
-      "features_adopted": 8,
+      "features_adopted": 7,
       "features": {
         "compas2": "unknown",
         "compas3": "not-adopted",
@@ -1411,7 +1411,7 @@
         "compas-actions": "not-adopted",
         "mission-control-badge": "not-adopted",
         "pypi-match": "adopted",
-        "conda-forge": "adopted"
+        "conda-forge": "not-adopted"
       }
     },
     "compas_tno": {
@@ -1966,7 +1966,7 @@
       "open_issues": 0,
       "open_prs": 0,
       "commits_since_release": 1,
-      "downloads_last_month": 1430,
+      "downloads_last_month": null,
       "compas_major_floor": null,
       "features_adopted": 2,
       "features": {
