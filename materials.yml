@@ -106,6 +106,19 @@ materials:
     kind: workshop
     category: fabrication
 
+  - name: compas_introduction_2026
+    owner: gramaziokohler
+    kind: workshop
+    category: core
+  - name: workshop_wjim_2026      # With Joints in Mind, NYCU 2026
+    owner: gramaziokohler
+    kind: workshop
+    category: timber
+  - name: sand_deposition_hs24      # seminar week HS24
+    owner: gramaziokohler
+    kind: workshop
+    category: fabrication
+
   # ---- Gramazio Kohler Coding Architecture courses --------------------
   - name: coding_architecture_hs23
     owner: gramaziokohler
@@ -169,6 +182,15 @@ materials:
     kind: project
     category: fabrication
     ecosystem_deps: [compas_rrc]
+
+  - name: Alpine-ARchitecture-2026
+    owner: AHA-ArchitectureAndHumanAugmentation
+    kind: course
+    category: fabrication
+  - name: ARC373_Fall2025
+    owner: AHA-ArchitectureAndHumanAugmentation
+    kind: course
+    category: fabrication
 
   # ---- Augmented Fabrication Lab teaching material --------------------
   - name: workshop_iaac_2026
@@ -275,6 +297,23 @@ materials:
     kind: project
     category: fabrication
 
+  - name: participative_fabrication
+    owner: augmentedfabricationlab
+    kind: project
+    category: fabrication
+  - name: alte_schmiede
+    owner: augmentedfabricationlab
+    kind: project
+    category: fabrication
+  - name: robot_see_robot_do
+    owner: augmentedfabricationlab
+    kind: project
+    category: fabrication
+  - name: assembly_json_collection
+    owner: augmentedfabricationlab
+    kind: project
+    category: fabrication
+
   # ---- MAS Architecture and Digital Fabrication -----------------------
   - name: MAS-2526
     owner: MAS-dfab
@@ -296,6 +335,7 @@ materials:
     kind: project
     category: timber
     ecosystem_deps: [compas]
+
 
   # ---- createchaos historical material ---------------------------------
   - name: arc_311_magic
@@ -325,4 +365,112 @@ materials:
   - name: lacing_vision
     owner: createchaos
     kind: project
+    category: fabrication
+  - name: acadia_remote_robotic_assemblies
+    owner: createchaos
+    kind: workshop
+    category: fabrication
+
+  # ---- compas-Workshops: COMPAS core-team workshops, 2018–2024 ----------
+  - name: IASS2024
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: BFH24
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: AEC22
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: McNeel22
+    owner: compas-Workshops
+    kind: workshop
+    category: structures
+  - name: DF2021
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: WS_AAG2021
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: WS_interoperability
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: WS_digitalfutures
+    owner: compas-Workshops
+    kind: workshop
+    category: structures
+  - name: WS_cluster
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: WS_structural-design
+    owner: compas-Workshops
+    kind: workshop
+    category: structures
+  - name: WS_intro
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: WS_chalmers
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: WS_IASS2019
+    owner: compas-Workshops
+    kind: workshop
+    category: structures
+  - name: WS_Taubman
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+  - name: WS_Anagni2019
+    owner: compas-Workshops
+    kind: workshop
+    category: structures
+  - name: MIT_IAP2019
+    owner: compas-Workshops
+    kind: workshop
+    category: structures
+  - name: WS_compas_fea
+    owner: compas-Workshops
+    kind: workshop
+    category: fea
+  - name: iass2018
+    owner: compas-Workshops
+    kind: workshop
+    category: structures
+  - name: AAG2018
+    owner: compas-Workshops
+    kind: workshop
+    category: core
+
+  # ---- other researchers and labs ---------------------------------------
+  - name: jaxfdm-workshop      # differentiable form finding with JAX FDM
+    owner: arpastrana
+    kind: workshop
+    category: structures
+  - name: IASS2024_workshop_preparation
+    owner: petrasvestartas
+    kind: workshop
+    category: core
+  - name: compas_fab_choreo_workshop      # sequence & motion planning with Choreo
+    owner: yijiangh
+    kind: workshop
+    category: fabrication
+  - name: raccoon_compas_tutorial
+    owner: raccoon-ncku
+    kind: tutorial
+    category: core
+  - name: compas_rrc_start
+    owner: compas-rrc
+    kind: tutorial
+    category: fabrication
+  - name: example-robot-motion-with-rrc
+    owner: compas-rrc
+    kind: tutorial
     category: fabrication
