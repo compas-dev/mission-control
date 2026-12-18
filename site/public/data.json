@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:19:13Z",
+  "generated_at": "2026-12-18T07:59:11Z",
   "features": [
     {
       "id": "compas2",
@@ -141,7 +141,7 @@
           "name": "compas",
           "version": "3.0.0",
           "date": "2026-12-09",
-          "downloads_last_month": 50758,
+          "downloads_last_month": 50205,
           "url": "https://pypi.org/project/compas/"
         }
       ],
@@ -155,8 +155,8 @@
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 97,
-        "open_prs": 27,
-        "oldest_open_issue_age_days": 2626
+        "open_prs": 28,
+        "oldest_open_issue_age_days": 2627
       },
       "release": {
         "github_tag": "3.0.0",
@@ -167,8 +167,8 @@
         "registry_name": "pypi",
         "pypi_version": "3.0.0",
         "pypi_date": "2026-12-09",
-        "commits_since_release": 15,
-        "downloads_last_month": 50758,
+        "commits_since_release": 18,
+        "downloads_last_month": 50205,
         "drift": false,
         "distributions": [
           {
@@ -176,7 +176,7 @@
             "name": "compas",
             "version": "3.0.0",
             "date": "2026-12-09",
-            "downloads_last_month": 50758,
+            "downloads_last_month": 50205,
             "url": "https://pypi.org/project/compas/"
           }
         ]
@@ -287,7 +287,7 @@
           "name": "compas_blender",
           "version": "3.0.0",
           "date": "2026-12-10",
-          "downloads_last_month": 137,
+          "downloads_last_month": 141,
           "url": "https://pypi.org/project/compas_blender/"
         }
       ],
@@ -314,7 +314,7 @@
         "pypi_version": "3.0.0",
         "pypi_date": "2026-12-10",
         "commits_since_release": 2,
-        "downloads_last_month": 137,
+        "downloads_last_month": 141,
         "drift": false,
         "distributions": [
           {
@@ -322,7 +322,7 @@
             "name": "compas_blender",
             "version": "3.0.0",
             "date": "2026-12-10",
-            "downloads_last_month": 137,
+            "downloads_last_month": 141,
             "url": "https://pypi.org/project/compas_blender/"
           }
         ]
@@ -434,7 +434,7 @@
           "name": "compas_framework",
           "version": "0.1.3",
           "date": "2025-06-04",
-          "downloads_last_month": 372,
+          "downloads_last_month": 371,
           "url": "https://pypi.org/project/compas_framework/"
         }
       ],
@@ -461,7 +461,7 @@
         "pypi_version": "0.1.3",
         "pypi_date": "2025-06-04",
         "commits_since_release": 9,
-        "downloads_last_month": 372,
+        "downloads_last_month": 371,
         "drift": false,
         "distributions": [
           {
@@ -469,7 +469,7 @@
             "name": "compas_framework",
             "version": "0.1.3",
             "date": "2025-06-04",
-            "downloads_last_month": 372,
+            "downloads_last_month": 371,
             "url": "https://pypi.org/project/compas_framework/"
           }
         ]
@@ -583,7 +583,7 @@
           "name": "compas_ghpython",
           "version": "3.0.0",
           "date": "2026-12-10",
-          "downloads_last_month": 132,
+          "downloads_last_month": 137,
           "url": "https://pypi.org/project/compas_ghpython/"
         }
       ],
@@ -610,7 +610,7 @@
         "pypi_version": "3.0.0",
         "pypi_date": "2026-12-10",
         "commits_since_release": 2,
-        "downloads_last_month": 132,
+        "downloads_last_month": 137,
         "drift": false,
         "distributions": [
           {
@@ -618,7 +618,7 @@
             "name": "compas_ghpython",
             "version": "3.0.0",
             "date": "2026-12-10",
-            "downloads_last_month": 132,
+            "downloads_last_month": 137,
             "url": "https://pypi.org/project/compas_ghpython/"
           }
         ]
@@ -733,7 +733,7 @@
           "name": "compas_rhino",
           "version": "3.0.0",
           "date": "2026-12-10",
-          "downloads_last_month": 213,
+          "downloads_last_month": 219,
           "url": "https://pypi.org/project/compas_rhino/"
         }
       ],
@@ -760,7 +760,7 @@
         "pypi_version": "3.0.0",
         "pypi_date": "2026-12-10",
         "commits_since_release": 2,
-        "downloads_last_month": 213,
+        "downloads_last_month": 219,
         "drift": false,
         "distributions": [
           {
@@ -768,7 +768,7 @@
             "name": "compas_rhino",
             "version": "3.0.0",
             "date": "2026-12-10",
-            "downloads_last_month": 213,
+            "downloads_last_month": 219,
             "url": "https://pypi.org/project/compas_rhino/"
           }
         ]
@@ -882,7 +882,7 @@
           "name": "antikythera-sdk",
           "version": "0.5.1",
           "date": "2026-08-24",
-          "downloads_last_month": 138,
+          "downloads_last_month": 137,
           "url": "https://pypi.org/project/antikythera-sdk/"
         }
       ],
@@ -897,7 +897,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 11,
-        "oldest_open_issue_age_days": 175
+        "oldest_open_issue_age_days": 176
       },
       "release": {
         "github_tag": "0.5.1",
@@ -909,7 +909,7 @@
         "pypi_version": "0.5.1",
         "pypi_date": "2026-08-24",
         "commits_since_release": 5,
-        "downloads_last_month": 138,
+        "downloads_last_month": 137,
         "drift": false,
         "distributions": [
           {
@@ -917,7 +917,7 @@
             "name": "antikythera-sdk",
             "version": "0.5.1",
             "date": "2026-08-24",
-            "downloads_last_month": 138,
+            "downloads_last_month": 137,
             "url": "https://pypi.org/project/antikythera-sdk/"
           }
         ]
@@ -1184,7 +1184,7 @@
           "name": "compas_eve",
           "version": "2.4.0",
           "date": "2026-09-01",
-          "downloads_last_month": 213,
+          "downloads_last_month": 212,
           "url": "https://pypi.org/project/compas_eve/"
         }
       ],
@@ -1211,7 +1211,7 @@
         "pypi_version": "2.4.0",
         "pypi_date": "2026-09-01",
         "commits_since_release": 0,
-        "downloads_last_month": 213,
+        "downloads_last_month": 212,
         "drift": false,
         "distributions": [
           {
@@ -1219,7 +1219,7 @@
             "name": "compas_eve",
             "version": "2.4.0",
             "date": "2026-09-01",
-            "downloads_last_month": 213,
+            "downloads_last_month": 212,
             "url": "https://pypi.org/project/compas_eve/"
           }
         ]
@@ -1333,7 +1333,7 @@
           "name": "compas_fab",
           "version": "2.1.0",
           "date": "2026-11-08",
-          "downloads_last_month": 1071,
+          "downloads_last_month": 1033,
           "url": "https://pypi.org/project/compas_fab/"
         }
       ],
@@ -1348,7 +1348,7 @@
         "ci": "passing",
         "open_issues": 74,
         "open_prs": 9,
-        "oldest_open_issue_age_days": 3304
+        "oldest_open_issue_age_days": 3305
       },
       "release": {
         "github_tag": "2.1.0",
@@ -1360,7 +1360,7 @@
         "pypi_version": "2.1.0",
         "pypi_date": "2026-11-08",
         "commits_since_release": 4,
-        "downloads_last_month": 1071,
+        "downloads_last_month": 1033,
         "drift": false,
         "distributions": [
           {
@@ -1368,7 +1368,7 @@
             "name": "compas_fab",
             "version": "2.1.0",
             "date": "2026-11-08",
-            "downloads_last_month": 1071,
+            "downloads_last_month": 1033,
             "url": "https://pypi.org/project/compas_fab/"
           }
         ]
@@ -1483,7 +1483,7 @@
           "name": "compas_nest",
           "version": "0.1.1.post5",
           "date": "2026-09-07",
-          "downloads_last_month": 522,
+          "downloads_last_month": 524,
           "url": "https://pypi.org/project/compas_nest/"
         }
       ],
@@ -1510,7 +1510,7 @@
         "pypi_version": "0.1.1.post5",
         "pypi_date": "2026-09-07",
         "commits_since_release": null,
-        "downloads_last_month": 522,
+        "downloads_last_month": 524,
         "drift": false,
         "distributions": [
           {
@@ -1518,7 +1518,7 @@
             "name": "compas_nest",
             "version": "0.1.1.post5",
             "date": "2026-09-07",
-            "downloads_last_month": 522,
+            "downloads_last_month": 524,
             "url": "https://pypi.org/project/compas_nest/"
           }
         ]
@@ -1633,7 +1633,7 @@
           "name": "compas_robots",
           "version": "1.1.0",
           "date": "2026-11-07",
-          "downloads_last_month": 878,
+          "downloads_last_month": 846,
           "url": "https://pypi.org/project/compas_robots/"
         }
       ],
@@ -1660,7 +1660,7 @@
         "pypi_version": "1.1.0",
         "pypi_date": "2026-11-07",
         "commits_since_release": 1,
-        "downloads_last_month": 878,
+        "downloads_last_month": 846,
         "drift": false,
         "distributions": [
           {
@@ -1668,7 +1668,7 @@
             "name": "compas_robots",
             "version": "1.1.0",
             "date": "2026-11-07",
-            "downloads_last_month": 878,
+            "downloads_last_month": 846,
             "url": "https://pypi.org/project/compas_robots/"
           }
         ]
@@ -1782,7 +1782,7 @@
           "name": "compas_rrc",
           "version": "2.0.0",
           "date": "2024-03-27",
-          "downloads_last_month": 106,
+          "downloads_last_month": 101,
           "url": "https://pypi.org/project/compas_rrc/"
         }
       ],
@@ -1797,7 +1797,7 @@
         "ci": "none",
         "open_issues": 13,
         "open_prs": 8,
-        "oldest_open_issue_age_days": 2172
+        "oldest_open_issue_age_days": 2173
       },
       "release": {
         "github_tag": "2.0.0",
@@ -1809,7 +1809,7 @@
         "pypi_version": "2.0.0",
         "pypi_date": "2024-03-27",
         "commits_since_release": 1,
-        "downloads_last_month": 106,
+        "downloads_last_month": 101,
         "drift": false,
         "distributions": [
           {
@@ -1817,7 +1817,7 @@
             "name": "compas_rrc",
             "version": "2.0.0",
             "date": "2024-03-27",
-            "downloads_last_month": 106,
+            "downloads_last_month": 101,
             "url": "https://pypi.org/project/compas_rrc/"
           }
         ]
@@ -1929,7 +1929,7 @@
           "name": "compas_slicer",
           "version": "0.7.0",
           "date": "2024-03-12",
-          "downloads_last_month": 118,
+          "downloads_last_month": 116,
           "url": "https://pypi.org/project/compas_slicer/"
         }
       ],
@@ -1944,7 +1944,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 588
+        "oldest_open_issue_age_days": 589
       },
       "release": {
         "github_tag": "0.8.0",
@@ -1956,7 +1956,7 @@
         "pypi_version": "0.7.0",
         "pypi_date": "2024-03-12",
         "commits_since_release": 1,
-        "downloads_last_month": 118,
+        "downloads_last_month": 116,
         "drift": true,
         "distributions": [
           {
@@ -1964,7 +1964,7 @@
             "name": "compas_slicer",
             "version": "0.7.0",
             "date": "2024-03-12",
-            "downloads_last_month": 118,
+            "downloads_last_month": 116,
             "url": "https://pypi.org/project/compas_slicer/"
           }
         ]
@@ -2094,7 +2094,7 @@
         "ci": "none",
         "open_issues": 3,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 473
+        "oldest_open_issue_age_days": 474
       },
       "release": {
         "github_tag": "0.1.5",
@@ -2225,9 +2225,9 @@
         {
           "registry": "pypi",
           "name": "compas_cadwork",
-          "version": "1.0.3",
-          "date": "2026-12-08",
-          "downloads_last_month": 591,
+          "version": "1.1.0",
+          "date": "2026-12-17",
+          "downloads_last_month": 551,
           "url": "https://pypi.org/project/compas_cadwork/"
         }
       ],
@@ -2237,7 +2237,7 @@
       "stars": 6,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-16",
+        "last_commit_date": "2026-12-17",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 0,
@@ -2245,24 +2245,24 @@
         "oldest_open_issue_age_days": null
       },
       "release": {
-        "github_tag": "1.0.3",
-        "github_release_tag": "v1.0.3",
-        "github_date": "2026-12-08",
-        "registry_version": "1.0.3",
-        "registry_date": "2026-12-08",
+        "github_tag": "1.1.0",
+        "github_release_tag": "v1.1.0",
+        "github_date": "2026-12-17",
+        "registry_version": "1.1.0",
+        "registry_date": "2026-12-17",
         "registry_name": "pypi",
-        "pypi_version": "1.0.3",
-        "pypi_date": "2026-12-08",
-        "commits_since_release": 12,
-        "downloads_last_month": 591,
+        "pypi_version": "1.1.0",
+        "pypi_date": "2026-12-17",
+        "commits_since_release": 1,
+        "downloads_last_month": 551,
         "drift": false,
         "distributions": [
           {
             "registry": "pypi",
             "name": "compas_cadwork",
-            "version": "1.0.3",
-            "date": "2026-12-08",
-            "downloads_last_month": 591,
+            "version": "1.1.0",
+            "date": "2026-12-17",
+            "downloads_last_month": 551,
             "url": "https://pypi.org/project/compas_cadwork/"
           }
         ]
@@ -2349,7 +2349,7 @@
         "pypi-match": {
           "status": "adopted",
           "source": "auto",
-          "detail": "pypi 1.0.3 = GitHub 1.0.3"
+          "detail": "pypi 1.1.0 = GitHub 1.1.0"
         },
         "conda-forge": {
           "status": "not-adopted",
@@ -2375,7 +2375,7 @@
           "name": "compas_timber",
           "version": "3.0.2",
           "date": "2026-11-18",
-          "downloads_last_month": 2053,
+          "downloads_last_month": 1752,
           "url": "https://pypi.org/project/compas_timber/"
         }
       ],
@@ -2385,12 +2385,12 @@
       "stars": 55,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-16",
+        "last_commit_date": "2026-12-17",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 72,
-        "open_prs": 11,
-        "oldest_open_issue_age_days": 1065
+        "open_prs": 12,
+        "oldest_open_issue_age_days": 1066
       },
       "release": {
         "github_tag": "3.0.2",
@@ -2402,7 +2402,7 @@
         "pypi_version": "3.0.2",
         "pypi_date": "2026-11-18",
         "commits_since_release": 144,
-        "downloads_last_month": 2053,
+        "downloads_last_month": 1752,
         "drift": false,
         "distributions": [
           {
@@ -2410,7 +2410,7 @@
             "name": "compas_timber",
             "version": "3.0.2",
             "date": "2026-11-18",
-            "downloads_last_month": 2053,
+            "downloads_last_month": 1752,
             "url": "https://pypi.org/project/compas_timber/"
           }
         ]
@@ -2809,7 +2809,7 @@
           "name": "timber_design",
           "version": "0.3.1",
           "date": "2026-07-09",
-          "downloads_last_month": 125,
+          "downloads_last_month": 128,
           "url": "https://pypi.org/project/timber_design/"
         }
       ],
@@ -2824,7 +2824,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 201
+        "oldest_open_issue_age_days": 202
       },
       "release": {
         "github_tag": "0.3.1",
@@ -2836,7 +2836,7 @@
         "pypi_version": "0.3.1",
         "pypi_date": "2026-07-09",
         "commits_since_release": 40,
-        "downloads_last_month": 125,
+        "downloads_last_month": 128,
         "drift": false,
         "distributions": [
           {
@@ -2844,7 +2844,7 @@
             "name": "timber_design",
             "version": "0.3.1",
             "date": "2026-07-09",
-            "downloads_last_month": 125,
+            "downloads_last_month": 128,
             "url": "https://pypi.org/project/timber_design/"
           }
         ]
@@ -2958,7 +2958,7 @@
           "name": "compas_brep",
           "version": "1.0.0",
           "date": "2026-12-11",
-          "downloads_last_month": 2238,
+          "downloads_last_month": 2091,
           "url": "https://pypi.org/project/compas_brep/"
         }
       ],
@@ -2971,9 +2971,9 @@
         "last_commit_date": "2026-12-17",
         "staleness": "fresh",
         "ci": "passing",
-        "open_issues": 1,
-        "open_prs": 2,
-        "oldest_open_issue_age_days": 1
+        "open_issues": 0,
+        "open_prs": 0,
+        "oldest_open_issue_age_days": null
       },
       "release": {
         "github_tag": "1.0.0",
@@ -2984,8 +2984,8 @@
         "registry_name": "pypi",
         "pypi_version": "1.0.0",
         "pypi_date": "2026-12-11",
-        "commits_since_release": 3,
-        "downloads_last_month": 2238,
+        "commits_since_release": 12,
+        "downloads_last_month": 2091,
         "drift": false,
         "distributions": [
           {
@@ -2993,7 +2993,7 @@
             "name": "compas_brep",
             "version": "1.0.0",
             "date": "2026-12-11",
-            "downloads_last_month": 2238,
+            "downloads_last_month": 2091,
             "url": "https://pypi.org/project/compas_brep/"
           }
         ]
@@ -3107,7 +3107,7 @@
           "name": "compas_cgal",
           "version": "0.11.0",
           "date": "2026-12-11",
-          "downloads_last_month": 3035,
+          "downloads_last_month": 3114,
           "url": "https://pypi.org/project/compas_cgal/"
         }
       ],
@@ -3122,7 +3122,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 8,
-        "oldest_open_issue_age_days": 146
+        "oldest_open_issue_age_days": 147
       },
       "release": {
         "github_tag": "0.11.0",
@@ -3134,7 +3134,7 @@
         "pypi_version": "0.11.0",
         "pypi_date": "2026-12-11",
         "commits_since_release": 0,
-        "downloads_last_month": 3035,
+        "downloads_last_month": 3114,
         "drift": false,
         "distributions": [
           {
@@ -3142,7 +3142,7 @@
             "name": "compas_cgal",
             "version": "0.11.0",
             "date": "2026-12-11",
-            "downloads_last_month": 3035,
+            "downloads_last_month": 3114,
             "url": "https://pypi.org/project/compas_cgal/"
           }
         ]
@@ -3253,7 +3253,7 @@
           "name": "compas_gmsh",
           "version": "0.4.6",
           "date": "2026-03-17",
-          "downloads_last_month": 458,
+          "downloads_last_month": 455,
           "url": "https://pypi.org/project/compas_gmsh/"
         }
       ],
@@ -3280,7 +3280,7 @@
         "pypi_version": "0.4.6",
         "pypi_date": "2026-03-17",
         "commits_since_release": 2,
-        "downloads_last_month": 458,
+        "downloads_last_month": 455,
         "drift": false,
         "distributions": [
           {
@@ -3288,7 +3288,7 @@
             "name": "compas_gmsh",
             "version": "0.4.6",
             "date": "2026-03-17",
-            "downloads_last_month": 458,
+            "downloads_last_month": 455,
             "url": "https://pypi.org/project/compas_gmsh/"
           }
         ]
@@ -3402,7 +3402,7 @@
           "name": "compas_ifc",
           "version": "2.1.0",
           "date": "2026-07-13",
-          "downloads_last_month": 642,
+          "downloads_last_month": 645,
           "url": "https://pypi.org/project/compas_ifc/"
         }
       ],
@@ -3417,7 +3417,7 @@
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 997
+        "oldest_open_issue_age_days": 998
       },
       "release": {
         "github_tag": "2.1.0",
@@ -3429,7 +3429,7 @@
         "pypi_version": "2.1.0",
         "pypi_date": "2026-07-13",
         "commits_since_release": 1,
-        "downloads_last_month": 642,
+        "downloads_last_month": 645,
         "drift": false,
         "distributions": [
           {
@@ -3437,7 +3437,7 @@
             "name": "compas_ifc",
             "version": "2.1.0",
             "date": "2026-07-13",
-            "downloads_last_month": 642,
+            "downloads_last_month": 645,
             "url": "https://pypi.org/project/compas_ifc/"
           }
         ]
@@ -3552,7 +3552,7 @@
           "name": "compas_libigl",
           "version": "0.8.0",
           "date": "2026-12-11",
-          "downloads_last_month": 2132,
+          "downloads_last_month": 2125,
           "url": "https://pypi.org/project/compas_libigl/"
         }
       ],
@@ -3567,7 +3567,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 6,
-        "oldest_open_issue_age_days": 521
+        "oldest_open_issue_age_days": 522
       },
       "release": {
         "github_tag": "0.8.0",
@@ -3579,7 +3579,7 @@
         "pypi_version": "0.8.0",
         "pypi_date": "2026-12-11",
         "commits_since_release": 0,
-        "downloads_last_month": 2132,
+        "downloads_last_month": 2125,
         "drift": false,
         "distributions": [
           {
@@ -3587,7 +3587,7 @@
             "name": "compas_libigl",
             "version": "0.8.0",
             "date": "2026-12-11",
-            "downloads_last_month": 2132,
+            "downloads_last_month": 2125,
             "url": "https://pypi.org/project/compas_libigl/"
           }
         ]
@@ -3698,7 +3698,7 @@
           "name": "compas_manifold",
           "version": "0.1.0",
           "date": "2026-06-18",
-          "downloads_last_month": 121,
+          "downloads_last_month": 120,
           "url": "https://pypi.org/project/compas_manifold/"
         }
       ],
@@ -3725,7 +3725,7 @@
         "pypi_version": "0.1.0",
         "pypi_date": "2026-06-18",
         "commits_since_release": null,
-        "downloads_last_month": 121,
+        "downloads_last_month": 120,
         "drift": false,
         "distributions": [
           {
@@ -3733,7 +3733,7 @@
             "name": "compas_manifold",
             "version": "0.1.0",
             "date": "2026-06-18",
-            "downloads_last_month": 121,
+            "downloads_last_month": 120,
             "url": "https://pypi.org/project/compas_manifold/"
           }
         ]
@@ -3847,7 +3847,7 @@
           "name": "compas_nurbs",
           "version": "0.2.0",
           "date": "2021-04-17",
-          "downloads_last_month": 37,
+          "downloads_last_month": 36,
           "url": "https://pypi.org/project/compas_nurbs/"
         }
       ],
@@ -3862,7 +3862,7 @@
         "ci": "none",
         "open_issues": 15,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 2305
+        "oldest_open_issue_age_days": 2306
       },
       "release": {
         "github_tag": null,
@@ -3874,7 +3874,7 @@
         "pypi_version": "0.2.0",
         "pypi_date": "2021-04-17",
         "commits_since_release": null,
-        "downloads_last_month": 37,
+        "downloads_last_month": 36,
         "drift": false,
         "distributions": [
           {
@@ -3882,7 +3882,7 @@
             "name": "compas_nurbs",
             "version": "0.2.0",
             "date": "2021-04-17",
-            "downloads_last_month": 37,
+            "downloads_last_month": 36,
             "url": "https://pypi.org/project/compas_nurbs/"
           }
         ]
@@ -4004,12 +4004,12 @@
       "stars": 27,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-11",
+        "last_commit_date": "2026-12-17",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 5,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1835
+        "oldest_open_issue_age_days": 1836
       },
       "release": {
         "github_tag": "1.6.0",
@@ -4139,7 +4139,7 @@
           "name": "compas_occt",
           "version": "0.2.0",
           "date": "2026-12-10",
-          "downloads_last_month": 578,
+          "downloads_last_month": 629,
           "url": "https://pypi.org/project/compas_occt/"
         }
       ],
@@ -4149,7 +4149,7 @@
       "stars": 2,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-10",
+        "last_commit_date": "2026-12-17",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 0,
@@ -4166,7 +4166,7 @@
         "pypi_version": "0.2.0",
         "pypi_date": "2026-12-10",
         "commits_since_release": 0,
-        "downloads_last_month": 578,
+        "downloads_last_month": 629,
         "drift": false,
         "distributions": [
           {
@@ -4174,7 +4174,7 @@
             "name": "compas_occt",
             "version": "0.2.0",
             "date": "2026-12-10",
-            "downloads_last_month": 578,
+            "downloads_last_month": 629,
             "url": "https://pypi.org/project/compas_occt/"
           }
         ]
@@ -4285,7 +4285,7 @@
           "name": "compas_shapeop",
           "version": "0.1.2",
           "date": "2025-05-09",
-          "downloads_last_month": 454,
+          "downloads_last_month": 453,
           "url": "https://pypi.org/project/compas_shapeop/"
         }
       ],
@@ -4312,7 +4312,7 @@
         "pypi_version": "0.1.2",
         "pypi_date": "2025-05-09",
         "commits_since_release": 1,
-        "downloads_last_month": 454,
+        "downloads_last_month": 453,
         "drift": false,
         "distributions": [
           {
@@ -4320,7 +4320,7 @@
             "name": "compas_shapeop",
             "version": "0.1.2",
             "date": "2025-05-09",
-            "downloads_last_month": 454,
+            "downloads_last_month": 453,
             "url": "https://pypi.org/project/compas_shapeop/"
           }
         ]
@@ -4434,7 +4434,7 @@
           "name": "compas_skeleton",
           "version": "2.0.1",
           "date": "2025-02-03",
-          "downloads_last_month": 103,
+          "downloads_last_month": 101,
           "url": "https://pypi.org/project/compas_skeleton/"
         }
       ],
@@ -4461,7 +4461,7 @@
         "pypi_version": "2.0.1",
         "pypi_date": "2025-02-03",
         "commits_since_release": 1,
-        "downloads_last_month": 103,
+        "downloads_last_month": 101,
         "drift": false,
         "distributions": [
           {
@@ -4469,7 +4469,7 @@
             "name": "compas_skeleton",
             "version": "2.0.1",
             "date": "2025-02-03",
-            "downloads_last_month": 103,
+            "downloads_last_month": 101,
             "url": "https://pypi.org/project/compas_skeleton/"
           }
         ]
@@ -4583,7 +4583,7 @@
           "name": "compas_triangle",
           "version": "1.2.1",
           "date": "2025-02-07",
-          "downloads_last_month": 238,
+          "downloads_last_month": 240,
           "url": "https://pypi.org/project/compas_triangle/"
         }
       ],
@@ -4610,7 +4610,7 @@
         "pypi_version": "1.2.1",
         "pypi_date": "2025-02-07",
         "commits_since_release": 1,
-        "downloads_last_month": 238,
+        "downloads_last_month": 240,
         "drift": false,
         "distributions": [
           {
@@ -4618,7 +4618,7 @@
             "name": "compas_triangle",
             "version": "1.2.1",
             "date": "2025-02-07",
-            "downloads_last_month": 238,
+            "downloads_last_month": 240,
             "url": "https://pypi.org/project/compas_triangle/"
           }
         ]
@@ -4738,7 +4738,7 @@
         "ci": "none",
         "open_issues": 3,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 1752
+        "oldest_open_issue_age_days": 1753
       },
       "release": {
         "github_tag": null,
@@ -4868,7 +4868,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1310
+        "oldest_open_issue_age_days": 1311
       },
       "release": {
         "github_tag": "0.15.3",
@@ -5003,7 +5003,7 @@
         "ci": "none",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1475
+        "oldest_open_issue_age_days": 1476
       },
       "release": {
         "github_tag": "0.2.1",
@@ -5138,7 +5138,7 @@
         "ci": "passing",
         "open_issues": 16,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 637
+        "oldest_open_issue_age_days": 638
       },
       "release": {
         "github_tag": "0.4.2",
@@ -5280,7 +5280,7 @@
         "ci": "passing",
         "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 685
+        "oldest_open_issue_age_days": 686
       },
       "release": {
         "github_tag": "0.11.0",
@@ -5414,7 +5414,7 @@
           "name": "compas_3gs",
           "version": "0.6.0",
           "date": "2021-12-02",
-          "downloads_last_month": 64,
+          "downloads_last_month": 63,
           "url": "https://pypi.org/project/compas_3gs/"
         }
       ],
@@ -5429,7 +5429,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1906
+        "oldest_open_issue_age_days": 1907
       },
       "release": {
         "github_tag": "0.6.0",
@@ -5441,7 +5441,7 @@
         "pypi_version": "0.6.0",
         "pypi_date": "2021-12-02",
         "commits_since_release": 5,
-        "downloads_last_month": 64,
+        "downloads_last_month": 63,
         "drift": false,
         "distributions": [
           {
@@ -5449,7 +5449,7 @@
             "name": "compas_3gs",
             "version": "0.6.0",
             "date": "2021-12-02",
-            "downloads_last_month": 64,
+            "downloads_last_month": 63,
             "url": "https://pypi.org/project/compas_3gs/"
           }
         ]
@@ -5564,7 +5564,7 @@
           "name": "compas_ags",
           "version": "1.3.3",
           "date": "2024-11-27",
-          "downloads_last_month": 421,
+          "downloads_last_month": 415,
           "url": "https://pypi.org/project/compas_ags/"
         }
       ],
@@ -5579,7 +5579,7 @@
         "ci": "none",
         "open_issues": 5,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 1946
+        "oldest_open_issue_age_days": 1947
       },
       "release": {
         "github_tag": "1.3.3",
@@ -5591,7 +5591,7 @@
         "pypi_version": "1.3.3",
         "pypi_date": "2024-11-27",
         "commits_since_release": 1,
-        "downloads_last_month": 421,
+        "downloads_last_month": 415,
         "drift": false,
         "distributions": [
           {
@@ -5599,7 +5599,7 @@
             "name": "compas_ags",
             "version": "1.3.3",
             "date": "2024-11-27",
-            "downloads_last_month": 421,
+            "downloads_last_month": 415,
             "url": "https://pypi.org/project/compas_ags/"
           }
         ]
@@ -5728,7 +5728,7 @@
         "ci": "none",
         "open_issues": 4,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2708
+        "oldest_open_issue_age_days": 2709
       },
       "release": {
         "github_tag": "0.7.1",
@@ -5862,7 +5862,7 @@
           "name": "compas_bender",
           "version": "0.1.1",
           "date": "2024-03-05",
-          "downloads_last_month": 9,
+          "downloads_last_month": 8,
           "url": "https://pypi.org/project/compas_bender/"
         }
       ],
@@ -5889,7 +5889,7 @@
         "pypi_version": "0.1.1",
         "pypi_date": "2024-03-05",
         "commits_since_release": 4,
-        "downloads_last_month": 9,
+        "downloads_last_month": 8,
         "drift": false,
         "distributions": [
           {
@@ -5897,7 +5897,7 @@
             "name": "compas_bender",
             "version": "0.1.1",
             "date": "2024-03-05",
-            "downloads_last_month": 9,
+            "downloads_last_month": 8,
             "url": "https://pypi.org/project/compas_bender/"
           }
         ]
@@ -6011,7 +6011,7 @@
           "name": "compas_cem",
           "version": "0.10.1",
           "date": "2026-11-16",
-          "downloads_last_month": 309,
+          "downloads_last_month": 294,
           "url": "https://pypi.org/project/compas_cem/"
         }
       ],
@@ -6026,7 +6026,7 @@
         "ci": "failing",
         "open_issues": 2,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 2260
+        "oldest_open_issue_age_days": 2261
       },
       "release": {
         "github_tag": "0.10.1",
@@ -6038,7 +6038,7 @@
         "pypi_version": "0.10.1",
         "pypi_date": "2026-11-16",
         "commits_since_release": 1,
-        "downloads_last_month": 309,
+        "downloads_last_month": 294,
         "drift": false,
         "distributions": [
           {
@@ -6046,7 +6046,7 @@
             "name": "compas_cem",
             "version": "0.10.1",
             "date": "2026-11-16",
-            "downloads_last_month": 309,
+            "downloads_last_month": 294,
             "url": "https://pypi.org/project/compas_cem/"
           }
         ]
@@ -6160,7 +6160,7 @@
           "name": "compas_cra",
           "version": "0.8.0",
           "date": "2026-08-29",
-          "downloads_last_month": 354,
+          "downloads_last_month": 353,
           "url": "https://pypi.org/project/compas_cra/"
         }
       ],
@@ -6175,7 +6175,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 786
+        "oldest_open_issue_age_days": 787
       },
       "release": {
         "github_tag": "0.8.0",
@@ -6187,7 +6187,7 @@
         "pypi_version": "0.8.0",
         "pypi_date": "2026-08-29",
         "commits_since_release": 2,
-        "downloads_last_month": 354,
+        "downloads_last_month": 353,
         "drift": false,
         "distributions": [
           {
@@ -6195,7 +6195,7 @@
             "name": "compas_cra",
             "version": "0.8.0",
             "date": "2026-08-29",
-            "downloads_last_month": 354,
+            "downloads_last_month": 353,
             "url": "https://pypi.org/project/compas_cra/"
           }
         ]
@@ -6311,7 +6311,7 @@
           "name": "compas_dem",
           "version": "0.6.0",
           "date": "2026-08-28",
-          "downloads_last_month": 546,
+          "downloads_last_month": 543,
           "url": "https://pypi.org/project/compas_dem/"
         }
       ],
@@ -6326,7 +6326,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 230
+        "oldest_open_issue_age_days": 231
       },
       "release": {
         "github_tag": "0.6.0",
@@ -6338,7 +6338,7 @@
         "pypi_version": "0.6.0",
         "pypi_date": "2026-08-28",
         "commits_since_release": 1,
-        "downloads_last_month": 546,
+        "downloads_last_month": 543,
         "drift": false,
         "distributions": [
           {
@@ -6346,7 +6346,7 @@
             "name": "compas_dem",
             "version": "0.6.0",
             "date": "2026-08-28",
-            "downloads_last_month": 546,
+            "downloads_last_month": 543,
             "url": "https://pypi.org/project/compas_dem/"
           }
         ]
@@ -6463,7 +6463,7 @@
           "name": "compas_dr",
           "version": "0.3.1",
           "date": "2024-05-14",
-          "downloads_last_month": 538,
+          "downloads_last_month": 539,
           "url": "https://pypi.org/project/compas_dr/"
         }
       ],
@@ -6490,7 +6490,7 @@
         "pypi_version": "0.3.1",
         "pypi_date": "2024-05-14",
         "commits_since_release": 7,
-        "downloads_last_month": 538,
+        "downloads_last_month": 539,
         "drift": false,
         "distributions": [
           {
@@ -6498,7 +6498,7 @@
             "name": "compas_dr",
             "version": "0.3.1",
             "date": "2024-05-14",
-            "downloads_last_month": 538,
+            "downloads_last_month": 539,
             "url": "https://pypi.org/project/compas_dr/"
           }
         ]
@@ -6612,7 +6612,7 @@
           "name": "compas_fd",
           "version": "0.5.4",
           "date": "2024-11-10",
-          "downloads_last_month": 1017,
+          "downloads_last_month": 1014,
           "url": "https://pypi.org/project/compas_fd/"
         }
       ],
@@ -6627,7 +6627,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 5,
-        "oldest_open_issue_age_days": 1030
+        "oldest_open_issue_age_days": 1031
       },
       "release": {
         "github_tag": "0.5.4",
@@ -6639,7 +6639,7 @@
         "pypi_version": "0.5.4",
         "pypi_date": "2024-11-10",
         "commits_since_release": 1,
-        "downloads_last_month": 1017,
+        "downloads_last_month": 1014,
         "drift": false,
         "distributions": [
           {
@@ -6647,7 +6647,7 @@
             "name": "compas_fd",
             "version": "0.5.4",
             "date": "2024-11-10",
-            "downloads_last_month": 1017,
+            "downloads_last_month": 1014,
             "url": "https://pypi.org/project/compas_fd/"
           }
         ]
@@ -6761,7 +6761,7 @@
           "name": "compas_lca",
           "version": "1.0.2",
           "date": "2026-07-21",
-          "downloads_last_month": 26,
+          "downloads_last_month": 23,
           "url": "https://pypi.org/project/compas_lca/"
         }
       ],
@@ -6788,7 +6788,7 @@
         "pypi_version": "1.0.2",
         "pypi_date": "2026-07-21",
         "commits_since_release": 1,
-        "downloads_last_month": 26,
+        "downloads_last_month": 23,
         "drift": false,
         "distributions": [
           {
@@ -6796,7 +6796,7 @@
             "name": "compas_lca",
             "version": "1.0.2",
             "date": "2026-07-21",
-            "downloads_last_month": 26,
+            "downloads_last_month": 23,
             "url": "https://pypi.org/project/compas_lca/"
           }
         ]
@@ -6910,7 +6910,7 @@
           "name": "compas_lmgc90",
           "version": "0.1.11",
           "date": "2026-08-28",
-          "downloads_last_month": 345,
+          "downloads_last_month": 339,
           "url": "https://pypi.org/project/compas_lmgc90/"
         }
       ],
@@ -6937,7 +6937,7 @@
         "pypi_version": "0.1.11",
         "pypi_date": "2026-08-28",
         "commits_since_release": 20,
-        "downloads_last_month": 345,
+        "downloads_last_month": 339,
         "drift": false,
         "distributions": [
           {
@@ -6945,7 +6945,7 @@
             "name": "compas_lmgc90",
             "version": "0.1.11",
             "date": "2026-08-28",
-            "downloads_last_month": 345,
+            "downloads_last_month": 339,
             "url": "https://pypi.org/project/compas_lmgc90/"
           }
         ]
@@ -7061,7 +7061,7 @@
           "name": "compas_model",
           "version": "0.9.3",
           "date": "2026-05-07",
-          "downloads_last_month": 3536,
+          "downloads_last_month": 3322,
           "url": "https://pypi.org/project/compas_model/"
         }
       ],
@@ -7075,8 +7075,8 @@
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 6,
-        "open_prs": 2,
-        "oldest_open_issue_age_days": 1023
+        "open_prs": 3,
+        "oldest_open_issue_age_days": 1024
       },
       "release": {
         "github_tag": "0.9.3",
@@ -7088,7 +7088,7 @@
         "pypi_version": "0.9.3",
         "pypi_date": "2026-05-07",
         "commits_since_release": 6,
-        "downloads_last_month": 3536,
+        "downloads_last_month": 3322,
         "drift": false,
         "distributions": [
           {
@@ -7096,7 +7096,7 @@
             "name": "compas_model",
             "version": "0.9.3",
             "date": "2026-05-07",
-            "downloads_last_month": 3536,
+            "downloads_last_month": 3322,
             "url": "https://pypi.org/project/compas_model/"
           }
         ]
@@ -7209,7 +7209,7 @@
           "name": "compas_rbe",
           "version": "0.1.2rc0",
           "date": "2021-05-05",
-          "downloads_last_month": 32,
+          "downloads_last_month": 31,
           "url": "https://pypi.org/project/compas_rbe/"
         }
       ],
@@ -7224,7 +7224,7 @@
         "ci": "none",
         "open_issues": 2,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2869
+        "oldest_open_issue_age_days": 2870
       },
       "release": {
         "github_tag": "0.1.2rc0",
@@ -7236,7 +7236,7 @@
         "pypi_version": "0.1.2rc0",
         "pypi_date": "2021-05-05",
         "commits_since_release": 1,
-        "downloads_last_month": 32,
+        "downloads_last_month": 31,
         "drift": false,
         "distributions": [
           {
@@ -7244,7 +7244,7 @@
             "name": "compas_rbe",
             "version": "0.1.2rc0",
             "date": "2021-05-05",
-            "downloads_last_month": 32,
+            "downloads_last_month": 31,
             "url": "https://pypi.org/project/compas_rbe/"
           }
         ]
@@ -7357,7 +7357,7 @@
           "name": "compas_tna",
           "version": "0.9.0",
           "date": "2026-09-02",
-          "downloads_last_month": 831,
+          "downloads_last_month": 827,
           "url": "https://pypi.org/project/compas_tna/"
         }
       ],
@@ -7372,7 +7372,7 @@
         "ci": "passing",
         "open_issues": 4,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2563
+        "oldest_open_issue_age_days": 2564
       },
       "release": {
         "github_tag": "0.9.0",
@@ -7384,7 +7384,7 @@
         "pypi_version": "0.9.0",
         "pypi_date": "2026-09-02",
         "commits_since_release": 1,
-        "downloads_last_month": 831,
+        "downloads_last_month": 827,
         "drift": false,
         "distributions": [
           {
@@ -7392,7 +7392,7 @@
             "name": "compas_tna",
             "version": "0.9.0",
             "date": "2026-09-02",
-            "downloads_last_month": 831,
+            "downloads_last_month": 827,
             "url": "https://pypi.org/project/compas_tna/"
           }
         ]
@@ -7523,7 +7523,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 1304
+        "oldest_open_issue_age_days": 1305
       },
       "release": {
         "github_tag": "0.4.0",
@@ -7659,7 +7659,7 @@
           "name": "jax_fdm",
           "version": "0.14.1",
           "date": "2026-09-11",
-          "downloads_last_month": 273,
+          "downloads_last_month": 258,
           "url": "https://pypi.org/project/jax_fdm/"
         }
       ],
@@ -7686,7 +7686,7 @@
         "pypi_version": "0.14.1",
         "pypi_date": "2026-09-11",
         "commits_since_release": 2,
-        "downloads_last_month": 273,
+        "downloads_last_month": 258,
         "drift": false,
         "distributions": [
           {
@@ -7694,7 +7694,7 @@
             "name": "jax_fdm",
             "version": "0.14.1",
             "date": "2026-09-11",
-            "downloads_last_month": 273,
+            "downloads_last_month": 258,
             "url": "https://pypi.org/project/jax_fdm/"
           }
         ]
@@ -7821,7 +7821,7 @@
         "ci": "none",
         "open_issues": 46,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 3303
+        "oldest_open_issue_age_days": 3304
       },
       "release": {
         "github_tag": "0.3.3",
@@ -7954,7 +7954,7 @@
           "name": "compas_fea2",
           "version": "0.2.1",
           "date": "2024-05-15",
-          "downloads_last_month": 33,
+          "downloads_last_month": 35,
           "url": "https://pypi.org/project/compas_fea2/"
         }
       ],
@@ -7969,7 +7969,7 @@
         "ci": "none",
         "open_issues": 14,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2383
+        "oldest_open_issue_age_days": 2384
       },
       "release": {
         "github_tag": "0.2.1",
@@ -7981,7 +7981,7 @@
         "pypi_version": "0.2.1",
         "pypi_date": "2024-05-15",
         "commits_since_release": 102,
-        "downloads_last_month": 33,
+        "downloads_last_month": 35,
         "drift": false,
         "distributions": [
           {
@@ -7989,7 +7989,7 @@
             "name": "compas_fea2",
             "version": "0.2.1",
             "date": "2024-05-15",
-            "downloads_last_month": 33,
+            "downloads_last_month": 35,
             "url": "https://pypi.org/project/compas_fea2/"
           }
         ]
@@ -8105,7 +8105,7 @@
           "name": "compas_notebook",
           "version": "0.11.0",
           "date": "2025-12-07",
-          "downloads_last_month": 470,
+          "downloads_last_month": 486,
           "url": "https://pypi.org/project/compas_notebook/"
         }
       ],
@@ -8132,7 +8132,7 @@
         "pypi_version": "0.11.0",
         "pypi_date": "2025-12-07",
         "commits_since_release": 7,
-        "downloads_last_month": 470,
+        "downloads_last_month": 486,
         "drift": false,
         "distributions": [
           {
@@ -8140,7 +8140,7 @@
             "name": "compas_notebook",
             "version": "0.11.0",
             "date": "2025-12-07",
-            "downloads_last_month": 470,
+            "downloads_last_month": 486,
             "url": "https://pypi.org/project/compas_notebook/"
           }
         ]
@@ -8254,7 +8254,7 @@
           "name": "compas_plotter",
           "version": "1.0.1",
           "date": "2026-07-31",
-          "downloads_last_month": 175,
+          "downloads_last_month": 197,
           "url": "https://pypi.org/project/compas_plotter/"
         }
       ],
@@ -8281,7 +8281,7 @@
         "pypi_version": "1.0.1",
         "pypi_date": "2026-07-31",
         "commits_since_release": 1,
-        "downloads_last_month": 175,
+        "downloads_last_month": 197,
         "drift": false,
         "distributions": [
           {
@@ -8289,7 +8289,7 @@
             "name": "compas_plotter",
             "version": "1.0.1",
             "date": "2026-07-31",
-            "downloads_last_month": 175,
+            "downloads_last_month": 197,
             "url": "https://pypi.org/project/compas_plotter/"
           }
         ]
@@ -8404,7 +8404,7 @@
       "stars": 3,
       "language": "Python",
       "health": {
-        "last_commit_date": "2026-12-15",
+        "last_commit_date": "2026-12-17",
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 0,
@@ -8536,7 +8536,7 @@
           "name": "@compas-dev/compas-threejs-ts",
           "version": "2.0.2",
           "date": "2026-12-15",
-          "downloads_last_month": 861,
+          "downloads_last_month": 919,
           "url": "https://www.npmjs.com/package/@compas-dev/compas-threejs-ts"
         },
         {
@@ -8559,7 +8559,7 @@
         "ci": "passing",
         "open_issues": 2,
         "open_prs": 1,
-        "oldest_open_issue_age_days": 124
+        "oldest_open_issue_age_days": 125
       },
       "release": {
         "github_tag": "2.0.2",
@@ -8571,7 +8571,7 @@
         "pypi_version": null,
         "pypi_date": null,
         "commits_since_release": 0,
-        "downloads_last_month": 861,
+        "downloads_last_month": 919,
         "drift": false,
         "distributions": [
           {
@@ -8579,7 +8579,7 @@
             "name": "@compas-dev/compas-threejs-ts",
             "version": "2.0.2",
             "date": "2026-12-15",
-            "downloads_last_month": 861,
+            "downloads_last_month": 919,
             "url": "https://www.npmjs.com/package/@compas-dev/compas-threejs-ts"
           },
           {
@@ -8691,7 +8691,7 @@
           "name": "compas_view2",
           "version": "0.11.0",
           "date": "2023-12-17",
-          "downloads_last_month": 108,
+          "downloads_last_month": 103,
           "url": "https://pypi.org/project/compas_view2/"
         }
       ],
@@ -8706,7 +8706,7 @@
         "ci": "none",
         "open_issues": 29,
         "open_prs": 4,
-        "oldest_open_issue_age_days": 2158
+        "oldest_open_issue_age_days": 2159
       },
       "release": {
         "github_tag": "0.11.0",
@@ -8718,7 +8718,7 @@
         "pypi_version": "0.11.0",
         "pypi_date": "2023-12-17",
         "commits_since_release": null,
-        "downloads_last_month": 108,
+        "downloads_last_month": 103,
         "drift": false,
         "distributions": [
           {
@@ -8726,7 +8726,7 @@
             "name": "compas_view2",
             "version": "0.11.0",
             "date": "2023-12-17",
-            "downloads_last_month": 108,
+            "downloads_last_month": 103,
             "url": "https://pypi.org/project/compas_view2/"
           }
         ]
@@ -8836,7 +8836,7 @@
           "name": "compas_viewer",
           "version": "3.0.0",
           "date": "2026-12-10",
-          "downloads_last_month": 2326,
+          "downloads_last_month": 2358,
           "url": "https://pypi.org/project/compas_viewer/"
         }
       ],
@@ -8851,7 +8851,7 @@
         "ci": "passing",
         "open_issues": 45,
         "open_prs": 10,
-        "oldest_open_issue_age_days": 1073
+        "oldest_open_issue_age_days": 1074
       },
       "release": {
         "github_tag": "3.0.0",
@@ -8863,7 +8863,7 @@
         "pypi_version": "3.0.0",
         "pypi_date": "2026-12-10",
         "commits_since_release": 0,
-        "downloads_last_month": 2326,
+        "downloads_last_month": 2358,
         "drift": false,
         "distributions": [
           {
@@ -8871,7 +8871,7 @@
             "name": "compas_viewer",
             "version": "3.0.0",
             "date": "2026-12-10",
-            "downloads_last_month": 2326,
+            "downloads_last_month": 2358,
             "url": "https://pypi.org/project/compas_viewer/"
           }
         ]
@@ -8997,7 +8997,7 @@
         "ci": "passing",
         "open_issues": 3,
         "open_prs": 3,
-        "oldest_open_issue_age_days": 906
+        "oldest_open_issue_age_days": 907
       },
       "release": {
         "github_tag": "1.0.0",
@@ -9135,7 +9135,7 @@
           "name": "aixd_ara",
           "version": "0.10.6",
           "date": "2025-02-25",
-          "downloads_last_month": 105,
+          "downloads_last_month": 103,
           "url": "https://pypi.org/project/aixd_ara/"
         }
       ],
@@ -9150,7 +9150,7 @@
         "ci": "none",
         "open_issues": 12,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 974
+        "oldest_open_issue_age_days": 975
       },
       "release": {
         "github_tag": "0.10.6",
@@ -9162,7 +9162,7 @@
         "pypi_version": "0.10.6",
         "pypi_date": "2025-02-25",
         "commits_since_release": 39,
-        "downloads_last_month": 105,
+        "downloads_last_month": 103,
         "drift": false,
         "distributions": [
           {
@@ -9170,7 +9170,7 @@
             "name": "aixd_ara",
             "version": "0.10.6",
             "date": "2025-02-25",
-            "downloads_last_month": 105,
+            "downloads_last_month": 103,
             "url": "https://pypi.org/project/aixd_ara/"
           }
         ]
@@ -9534,7 +9534,7 @@
           "name": "compas_invocations2",
           "version": "1.3.1",
           "date": "2026-11-16",
-          "downloads_last_month": 4225,
+          "downloads_last_month": 4240,
           "url": "https://pypi.org/project/compas_invocations2/"
         }
       ],
@@ -9561,7 +9561,7 @@
         "pypi_version": "1.3.1",
         "pypi_date": "2026-11-16",
         "commits_since_release": 0,
-        "downloads_last_month": 4225,
+        "downloads_last_month": 4240,
         "drift": false,
         "distributions": [
           {
@@ -9569,7 +9569,7 @@
             "name": "compas_invocations2",
             "version": "1.3.1",
             "date": "2026-11-16",
-            "downloads_last_month": 4225,
+            "downloads_last_month": 4240,
             "url": "https://pypi.org/project/compas_invocations2/"
           }
         ]
@@ -9681,7 +9681,7 @@
           "name": "compas_pb",
           "version": "1.3.0",
           "date": "2026-12-11",
-          "downloads_last_month": 3390,
+          "downloads_last_month": 3236,
           "url": "https://pypi.org/project/compas_pb/"
         }
       ],
@@ -9696,7 +9696,7 @@
         "ci": "passing",
         "open_issues": 8,
         "open_prs": 2,
-        "oldest_open_issue_age_days": 559
+        "oldest_open_issue_age_days": 560
       },
       "release": {
         "github_tag": "1.3.0",
@@ -9708,7 +9708,7 @@
         "pypi_version": "1.3.0",
         "pypi_date": "2026-12-11",
         "commits_since_release": 0,
-        "downloads_last_month": 3390,
+        "downloads_last_month": 3236,
         "drift": false,
         "distributions": [
           {
@@ -9716,7 +9716,7 @@
             "name": "compas_pb",
             "version": "1.3.0",
             "date": "2026-12-11",
-            "downloads_last_month": 3390,
+            "downloads_last_month": 3236,
             "url": "https://pypi.org/project/compas_pb/"
           }
         ]
@@ -9830,7 +9830,7 @@
           "name": "@gramaziokohler/compas-pb-ts",
           "version": "3.1.0",
           "date": "2026-12-14",
-          "downloads_last_month": 870,
+          "downloads_last_month": 901,
           "url": "https://www.npmjs.com/package/@gramaziokohler/compas-pb-ts"
         },
         {
@@ -9865,7 +9865,7 @@
         "pypi_version": null,
         "pypi_date": null,
         "commits_since_release": 0,
-        "downloads_last_month": 870,
+        "downloads_last_month": 901,
         "drift": false,
         "distributions": [
           {
@@ -9873,7 +9873,7 @@
             "name": "@gramaziokohler/compas-pb-ts",
             "version": "3.1.0",
             "date": "2026-12-14",
-            "downloads_last_month": 870,
+            "downloads_last_month": 901,
             "url": "https://www.npmjs.com/package/@gramaziokohler/compas-pb-ts"
           },
           {
@@ -10132,7 +10132,7 @@
           "name": "compas_session",
           "version": "0.7.0",
           "date": "2025-09-06",
-          "downloads_last_month": 561,
+          "downloads_last_month": 564,
           "url": "https://pypi.org/project/compas_session/"
         }
       ],
@@ -10159,7 +10159,7 @@
         "pypi_version": "0.7.0",
         "pypi_date": "2025-09-06",
         "commits_since_release": 1,
-        "downloads_last_month": 561,
+        "downloads_last_month": 564,
         "drift": false,
         "distributions": [
           {
@@ -10167,7 +10167,7 @@
             "name": "compas_session",
             "version": "0.7.0",
             "date": "2025-09-06",
-            "downloads_last_month": 561,
+            "downloads_last_month": 564,
             "url": "https://pypi.org/project/compas_session/"
           }
         ]
@@ -10410,7 +10410,7 @@
           "name": "lamcp",
           "version": "0.9.0",
           "date": "2026-11-19",
-          "downloads_last_month": 373,
+          "downloads_last_month": 375,
           "url": "https://pypi.org/project/lamcp/"
         }
       ],
@@ -10425,7 +10425,7 @@
         "ci": "passing",
         "open_issues": 1,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 28
+        "oldest_open_issue_age_days": 29
       },
       "release": {
         "github_tag": "0.9.0",
@@ -10437,7 +10437,7 @@
         "pypi_version": "0.9.0",
         "pypi_date": "2026-11-19",
         "commits_since_release": 0,
-        "downloads_last_month": 373,
+        "downloads_last_month": 375,
         "drift": false,
         "distributions": [
           {
@@ -10445,7 +10445,7 @@
             "name": "lamcp",
             "version": "0.9.0",
             "date": "2026-11-19",
-            "downloads_last_month": 373,
+            "downloads_last_month": 375,
             "url": "https://pypi.org/project/lamcp/"
           }
         ]
@@ -10556,7 +10556,7 @@
           "name": "sphinx_compas2_theme",
           "version": "0.1.10",
           "date": "2024-02-09",
-          "downloads_last_month": 1442,
+          "downloads_last_month": 1453,
           "url": "https://pypi.org/project/sphinx_compas2_theme/"
         }
       ],
@@ -10583,7 +10583,7 @@
         "pypi_version": "0.1.10",
         "pypi_date": "2024-02-09",
         "commits_since_release": 1,
-        "downloads_last_month": 1442,
+        "downloads_last_month": 1453,
         "drift": false,
         "distributions": [
           {
@@ -10591,7 +10591,7 @@
             "name": "sphinx_compas2_theme",
             "version": "0.1.10",
             "date": "2024-02-09",
-            "downloads_last_month": 1442,
+            "downloads_last_month": 1453,
             "url": "https://pypi.org/project/sphinx_compas2_theme/"
           }
         ]
@@ -10953,7 +10953,7 @@
         "ci": "passing",
         "open_issues": 6,
         "open_prs": 0,
-        "oldest_open_issue_age_days": 2030
+        "oldest_open_issue_age_days": 2031
       },
       "release": {
         "github_tag": null,
@@ -11070,7 +11070,7 @@
           "name": "compas_acoustics",
           "version": "0.2.2",
           "date": "2026-12-08",
-          "downloads_last_month": 549,
+          "downloads_last_month": 546,
           "url": "https://pypi.org/project/compas_acoustics/"
         }
       ],
@@ -11085,7 +11085,7 @@
         "ci": "passing",
         "open_issues": 12,
         "open_prs": 5,
-        "oldest_open_issue_age_days": 16
+        "oldest_open_issue_age_days": 17
       },
       "release": {
         "github_tag": "0.2.2",
@@ -11097,7 +11097,7 @@
         "pypi_version": "0.2.2",
         "pypi_date": "2026-12-08",
         "commits_since_release": 38,
-        "downloads_last_month": 549,
+        "downloads_last_month": 546,
         "drift": false,
         "distributions": [
           {
@@ -11105,7 +11105,7 @@
             "name": "compas_acoustics",
             "version": "0.2.2",
             "date": "2026-12-08",
-            "downloads_last_month": 549,
+            "downloads_last_month": 546,
             "url": "https://pypi.org/project/compas_acoustics/"
           }
         ]
@@ -11224,7 +11224,7 @@
         "staleness": "fresh",
         "ci": "passing",
         "open_issues": 0,
-        "open_prs": 3,
+        "open_prs": 2,
         "oldest_open_issue_age_days": null
       },
       "release": {
